@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: dapursimpan-worker
+    runtime: docker
+    rootDir: worker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: WORKER_SHARED_SECRET
+        generateValue: true

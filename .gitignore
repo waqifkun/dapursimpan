@@ -1,0 +1,26 @@
+# OS & editor
+.DS_Store
+*.swp
+*.log
+
+# Secrets & local env (never commit!)
+.env
+.env.local
+.env.*.local
+web/.env
+web/.env.local
+web/.env.*.local
+worker/.env
+worker/cookies.txt
+
+# Next.js / Node
+web/node_modules/
+web/.next/
+web/out/
+web/.vercel/
+web/*.tsbuildinfo
+
+# Python worker
+worker/.venv/
+worker/__pycache__/
+worker/*.pyc

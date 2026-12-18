@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f7f8f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eff2ee;
+  --header-band: #1b5e34;
+  --header-band-ink: #ffffff;
+  --header-band-muted: #e6f4ea;
+  --ink-primary: #141815;
+  --ink-secondary: #4a544c;
+  --border-hairline: #dce1dd;
+  --border-control: #768279;
+  --accent: #1b5e34;
+  --accent-hover: #154a29;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6f4ea;
+  --accent-soft-ink: #144928;
+  --accent-text: #1b5e34;
+  --ai-bg: #fef3c7;
+  --ai-ink: #783f04;
+  --danger: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-border: #dc2626;
+  --focus-ring: #1b5e34;
+}
+
+html.dark {
+  --bg-canvas: #111512;
+  --bg-surface: #1a201c;
+  --bg-subtle: #232b26;
+  --header-band: #143d24;
+  --header-band-ink: #f1f5f2;
+  --header-band-muted: #c8e6d2;
+  --ink-primary: #f1f5f2;
+  --ink-secondary: #b2bdb5;
+  --border-hairline: #2a332d;
+  --border-control: #6f7f74;
+  --accent: #4ade80;
+  --accent-hover: #6ee7a0;
+  --accent-ink: #0a140d;
+  --accent-soft: #163322;
+  --accent-soft-ink: #b8f5ce;
+  --accent-text: #6ee7a0;
+  --ai-bg: #3d290a;
+  --ai-ink: #fde68a;
+  --danger: #fca5a5;
+  --danger-bg: #351618;
+  --danger-border: #f87171;
+  --focus-ring: #6ee7a0;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, sans-serif;
+    overflow-x: clip;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-transition {
+  transition-property: color, background-color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-transition,
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
