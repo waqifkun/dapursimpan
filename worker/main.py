@@ -252,19 +252,30 @@ def base_ydl_opts() -> dict:
     return opts
 
 
-def extract_audio_base64(url: str, tmpdir: Path) -> Optional[str]:
-    ffmpeg_bin = shutil.which("ffmpeg")
-    if not ffmpeg_bin:
-        return None
+AUDIO_MIME_BY_EXT = {
+    ".mp3": "audio/mpeg",
+    ".m4a": "audio/mp4",
+    ".mp4": "audio/mp4",
+    ".webm": "audio/webm",
+    ".ogg": "audio/ogg",
+    ".opus": "audio/ogg",
+}
 
+
+def extract_audio_base64(url: str, tmpdir: Path) -> Optional[tuple[str, str]]:
+    ffmpeg_bin = shutil.which("ffmpeg")
     out_tmpl = str(tmpdir / "audio.%(ext)s")
     opts = base_ydl_opts()
     opts.update(
         {
             "skip_download": False,
-            "format": "bestaudio[filesize<12M]/worstaudio/bestaudio",
+            "format": (
+                "bestaudio[filesize<12M]/worstaudio/bestaudio"
+                if ffmpeg_bin
+                else "bestaudio[ext=m4a][filesize<3500000]/bestaudio[ext=mp3][filesize<3500000]/worstaudio[filesize<3500000]"
+            ),
             "outtmpl": out_tmpl,
-            "max_filesize": 15 * 1024 * 1024,
+            "max_filesize": 15 * 1024 * 1024 if ffmpeg_bin else MAX_AUDIO_BYTES,
         }
     )
 
@@ -279,6 +290,14 @@ def extract_audio_base64(url: str, tmpdir: Path) -> Optional[str]:
         return None
 
     source_audio = downloaded[0]
+
+    if not ffmpeg_bin:
+        raw = source_audio.read_bytes()
+        mime = AUDIO_MIME_BY_EXT.get(source_audio.suffix.lower())
+        if not mime or len(raw) == 0 or len(raw) > MAX_AUDIO_BYTES:
+            return None
+        return (base64.b64encode(raw).decode("ascii"), mime)
+
     mp3_path = tmpdir / "voice.mp3"
     proc = subprocess.run(
         [
@@ -306,7 +325,7 @@ def extract_audio_base64(url: str, tmpdir: Path) -> Optional[str]:
     if len(data) == 0 or len(data) > MAX_AUDIO_BYTES:
         return None
 
-    return base64.b64encode(data).decode("ascii")
+    return (base64.b64encode(data).decode("ascii"), "audio/mpeg")
 
 
 def extract_video_keyframes(url: str, duration: Optional[int], tmpdir: Path) -> list[KeyframePayload]:
@@ -478,9 +497,9 @@ def extract_url(
     if needs_media and (duration_seconds is None or duration_seconds <= MAX_MEDIA_DURATION_SECONDS):
         with tempfile.TemporaryDirectory(prefix="dapursimpan_") as tmp:
             tmpdir = Path(tmp)
-            audio_b64 = extract_audio_base64(final_canonical, tmpdir)
-            if audio_b64:
-                audio_mime = "audio/mpeg"
+            extracted_audio = extract_audio_base64(final_canonical, tmpdir)
+            if extracted_audio:
+                audio_b64, audio_mime = extracted_audio
                 media_stage = "audio"
 
             if not raw_caption or len(raw_caption) < 60:
