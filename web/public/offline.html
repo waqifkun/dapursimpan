@@ -24,15 +24,15 @@
         padding: 24px;
       }
       .mark {
-        display: inline-grid;
-        place-items: center;
-        width: 40px;
-        height: 40px;
-        border-radius: 8px;
-        background: #1b5e34;
-        color: #ffffff;
-        font-weight: 700;
-        font-size: 14px;
+        display: block;
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        background: #ffffff;
+        border: 1px solid #dce1dd;
+        padding: 3px;
+        box-sizing: border-box;
+        object-fit: contain;
       }
       h1 {
         margin: 16px 0 8px;
@@ -59,7 +59,13 @@
   </head>
   <body>
     <main>
-      <span class="mark" aria-hidden="true">DS</span>
+      <img
+        src="/logo.png"
+        alt="DapurSimpan"
+        class="mark"
+        width="48"
+        height="48"
+      />
       <h1>Sedang tidak ada koneksi</h1>
       <p>
         Sambungkan internet untuk memuat koleksi resep atau menyimpan tautan baru

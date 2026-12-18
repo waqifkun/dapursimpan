@@ -1,9 +1,10 @@
+import Image from "next/image";
 import type { SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
 export function MonogramMark({
-  className = "h-8 w-8",
+  className = "h-9 w-9",
   inverted = false,
 }: {
   className?: string;
@@ -12,13 +13,20 @@ export function MonogramMark({
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center rounded-md font-bold tracking-tight select-none ${
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5 select-none ${
         inverted
-          ? "bg-white text-[#1B5E34]"
-          : "bg-[var(--accent)] text-[var(--accent-ink)]"
+          ? "shadow-xs ring-1 ring-black/10"
+          : "border border-[var(--border-hairline)]"
       } ${className}`}
     >
-      <span className="text-xs leading-none">DS</span>
+      <Image
+        src="/logo.png"
+        alt=""
+        width={72}
+        height={72}
+        priority
+        className="h-full w-full object-contain"
+      />
     </span>
   );
 }

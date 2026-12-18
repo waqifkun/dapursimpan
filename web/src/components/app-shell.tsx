@@ -79,7 +79,7 @@ export function AppShell({
             href="/"
             className="ds-transition inline-flex min-h-11 items-center gap-2.5 rounded-md pr-2 text-base font-bold tracking-tight text-[var(--header-band-ink)] hover:opacity-90"
           >
-            <MonogramMark inverted className="h-8 w-8" />
+            <MonogramMark inverted className="h-9 w-9" />
             <span>DapurSimpan</span>
           </Link>
 
