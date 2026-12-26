@@ -65,13 +65,15 @@ export function PwaInstallBanner() {
   return (
     <section
       aria-label="Pasang aplikasi ke layar utama"
-      className="mb-4 flex flex-col gap-3 rounded-2xl border border-[var(--accent)] bg-[var(--accent-soft)] p-4 text-sm text-[var(--accent-soft-ink)] sm:flex-row sm:items-center sm:justify-between"
+      className="mb-6 flex flex-col gap-3 rounded-xl border border-[var(--border-hairline)] border-l-4 border-l-[var(--accent)] bg-[var(--bg-surface)] p-4 text-sm sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="min-w-0">
-        <p className="font-bold">Pasang DapurSimpan di HP Android</p>
-        <p className="mt-0.5 text-xs leading-5">
-          Setelah terpasang di layar utama, ikon DapurSimpan otomatis muncul di
-          menu Share TikTok, Instagram, dan YouTube.
+        <p className="font-semibold text-[var(--ink-primary)]">
+          Pasang DapurSimpan di HP Android
+        </p>
+        <p className="mt-0.5 text-xs leading-5 text-[var(--ink-secondary)]">
+          Setelah terpasang di layar utama, DapurSimpan otomatis muncul di menu
+          Bagikan TikTok, Instagram, dan YouTube.
         </p>
       </div>
       <div className="flex shrink-0 items-center gap-2">
@@ -79,14 +81,14 @@ export function PwaInstallBanner() {
           type="button"
           disabled={installing}
           onClick={handleInstall}
-          className="ds-transition inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--accent)] px-4 text-xs font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60"
+          className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent)] px-4 text-xs font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60"
         >
           {installing ? "Memasang..." : "Pasang App"}
         </button>
         <button
           type="button"
           onClick={handleDismiss}
-          className="ds-transition inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+          className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
         >
           Nanti
         </button>

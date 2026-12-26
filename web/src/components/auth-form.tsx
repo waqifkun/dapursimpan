@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { IconEye, IconEyeOff } from "@/components/icons";
+import { IconEye, IconEyeOff, MonogramMark } from "@/components/icons";
 import { createClient } from "@/lib/supabase/client";
 
 interface AuthFormProps {
@@ -115,11 +115,24 @@ export function AuthForm({ initialMode, nextPath }: AuthFormProps) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
+    <div className="mx-auto w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8">
+      <div className="flex flex-col items-start gap-3">
+        <MonogramMark className="h-11 w-11" />
+        <div>
+          <h1 className="font-editorial text-2xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-[1.75rem]">
+            {mode === "register" ? "Mulai buku resepmu" : "Masuk ke DapurSimpan"}
+          </h1>
+          <p className="mt-1 text-sm leading-6 text-[var(--ink-secondary)]">
+            Koleksi resep, daftar bahan kulkas, dan catatan masak tersimpan aman
+            di akun pribadimu.
+          </p>
+        </div>
+      </div>
+
       <div
         role="tablist"
         aria-label="Pilih masuk atau daftar akun"
-        className="grid grid-cols-2 gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1"
+        className="mt-6 grid grid-cols-2 border-b border-[var(--border-hairline)]"
       >
         <button
           type="button"
@@ -129,10 +142,10 @@ export function AuthForm({ initialMode, nextPath }: AuthFormProps) {
             setMode("login");
             setErrorMessage(null);
           }}
-          className={`ds-transition min-h-11 rounded-full text-sm font-semibold ${
+          className={`ds-transition -mb-px min-h-11 border-b-2 text-sm ${
             mode === "login"
-              ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] ring-1 ring-[var(--border-control)]"
-              : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              ? "border-[var(--accent)] font-semibold text-[var(--ink-primary)]"
+              : "border-transparent font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
           }`}
         >
           Masuk
@@ -146,10 +159,10 @@ export function AuthForm({ initialMode, nextPath }: AuthFormProps) {
             setErrorMessage(null);
             setInfoMessage(null);
           }}
-          className={`ds-transition min-h-11 rounded-full text-sm font-semibold ${
+          className={`ds-transition -mb-px min-h-11 border-b-2 text-sm ${
             mode === "register"
-              ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] ring-1 ring-[var(--border-control)]"
-              : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              ? "border-[var(--accent)] font-semibold text-[var(--ink-primary)]"
+              : "border-transparent font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
           }`}
         >
           Daftar Akun
@@ -173,7 +186,7 @@ export function AuthForm({ initialMode, nextPath }: AuthFormProps) {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="nama@email.com"
-            className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-subtle)] px-4 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]"
+            className="min-h-12 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]"
           />
         </div>
 
@@ -197,7 +210,7 @@ export function AuthForm({ initialMode, nextPath }: AuthFormProps) {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Minimal 6 karakter"
-              className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-subtle)] pr-12 pl-4 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]"
+              className="min-h-12 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] pr-12 pl-3.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]"
             />
             <button
               type="button"
@@ -219,7 +232,7 @@ export function AuthForm({ initialMode, nextPath }: AuthFormProps) {
         {errorMessage ? (
           <div
             role="alert"
-            className="rounded-xl border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3.5 py-2.5 text-sm text-[var(--danger)]"
+            className="rounded-lg border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3.5 py-2.5 text-sm text-[var(--danger)]"
           >
             {errorMessage}
           </div>
@@ -228,7 +241,7 @@ export function AuthForm({ initialMode, nextPath }: AuthFormProps) {
         {infoMessage ? (
           <div
             role="status"
-            className="rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-3.5 py-2.5 text-sm text-[var(--accent-soft-ink)]"
+            className="rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] px-3.5 py-2.5 text-sm text-[var(--accent-soft-ink)]"
           >
             {infoMessage}
           </div>
@@ -237,7 +250,7 @@ export function AuthForm({ initialMode, nextPath }: AuthFormProps) {
         <button
           type="submit"
           disabled={submitting}
-          className="ds-transition mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60"
+          className="ds-transition mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60"
         >
           {submitting
             ? mode === "login"

@@ -57,12 +57,12 @@ function CookingStepTimer({ seconds }: { seconds: number }) {
   const finished = remaining === 0;
 
   return (
-    <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
+    <div className="mt-6 flex flex-wrap items-center gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
       <div
         aria-live="polite"
         className="tabular-nums flex items-center gap-2 text-2xl font-bold text-[var(--ink-primary)]"
       >
-        <IconClock className="h-6 w-6 text-[var(--accent-text)]" />
+        <IconClock className="h-6 w-6 text-[var(--spice)]" />
         <span>{finished ? "Timer selesai" : formatTimerClock(remaining)}</span>
       </div>
 
@@ -77,7 +77,7 @@ function CookingStepTimer({ seconds }: { seconds: number }) {
               setRunning((prev) => !prev);
             }
           }}
-          className="ds-transition inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+          className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
         >
           {running ? "Jeda" : finished ? "Ulangi" : "Mulai Timer"}
         </button>
@@ -89,7 +89,7 @@ function CookingStepTimer({ seconds }: { seconds: number }) {
               setRunning(false);
               setRemaining(seconds);
             }}
-            className="ds-transition inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+            className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
           >
             Reset
           </button>
@@ -207,16 +207,16 @@ export function CookingMode({
       aria-labelledby="cooking-mode-title"
       className="fixed inset-0 z-50 flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
     >
-      <header className="bg-[var(--header-band)] text-[var(--header-band-ink)]">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <header className="bg-[var(--band-dark)] text-[var(--band-dark-ink)]">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <div className="min-w-0 flex-1">
-            <p className="tabular-nums text-xs font-semibold text-[var(--header-band-muted)]">
-              Mode Masak · Langkah {stepIndex + 1} dari {safeSteps.length}
-              {wakeLockActive ? " · Layar tetap menyala" : ""}
+            <p className="tabular-nums truncate text-xs font-medium text-[var(--band-dark-muted)]">
+              Mode Masak · {stepIndex + 1}/{safeSteps.length}
+              {wakeLockActive ? " · Layar menyala" : ""}
             </p>
             <h2
               id="cooking-mode-title"
-              className="truncate text-base font-bold text-[var(--header-band-ink)]"
+              className="font-editorial mt-0.5 truncate text-lg leading-snug font-semibold text-[var(--band-dark-ink)]"
             >
               {title}
             </h2>
@@ -227,7 +227,7 @@ export function CookingMode({
               type="button"
               aria-expanded={showIngredients}
               onClick={() => setShowIngredients((prev) => !prev)}
-              className="ds-transition inline-flex min-h-11 items-center rounded-full border border-white/30 bg-white/10 px-3.5 text-xs font-semibold text-[var(--header-band-ink)] hover:bg-white/20"
+              className="ds-transition inline-flex min-h-11 items-center whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-3.5 text-xs font-semibold text-[var(--band-dark-ink)] hover:bg-white/20"
             >
               {showIngredients ? "Tutup Bahan" : `Bahan (${ingredients.length})`}
             </button>
@@ -236,16 +236,16 @@ export function CookingMode({
               type="button"
               aria-label="Keluar dari Mode Masak"
               onClick={onClose}
-              className="ds-transition inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-[var(--header-band-ink)] hover:bg-white/20"
+              className="ds-transition inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-[var(--band-dark-ink)] hover:bg-white/20"
             >
               <IconClose className="h-5 w-5" />
             </button>
           </div>
         </div>
 
-        <div className="h-1.5 w-full bg-black/20">
+        <div className="h-1 w-full bg-white/15">
           <div
-            className="h-full bg-white"
+            className="h-full bg-[var(--accent)]"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -259,7 +259,7 @@ export function CookingMode({
         {showIngredients ? (
           <section
             aria-label="Daftar bahan untuk referensi cepat"
-            className="mb-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-5"
+            className="mb-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-5"
           >
             <p className="tabular-nums text-xs font-semibold text-[var(--ink-secondary)]">
               Takaran untuk {targetServings} porsi
@@ -296,17 +296,17 @@ export function CookingMode({
         ) : null}
 
         {currentStep ? (
-          <article className="my-auto flex flex-col rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="tabular-nums inline-flex shrink-0 items-center whitespace-nowrap rounded-md bg-[var(--accent-soft)] px-3 py-1 text-sm font-bold text-[var(--accent-soft-ink)]">
-                Langkah {currentStep.step_number}
+          <article className="flex flex-col rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:my-auto sm:p-9">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-4">
+              <span className="font-editorial tabular-nums whitespace-nowrap text-2xl font-medium italic text-[var(--spice)] sm:text-3xl">
+                Langkah {String(currentStep.step_number).padStart(2, "0")}
               </span>
               <span className="text-xs text-[var(--ink-secondary)]">
-                Geser kiri/kanan atau pakai tombol panah
+                Geser layar atau gunakan tombol panah
               </span>
             </div>
 
-            <p className="mt-5 text-[clamp(1.25rem,3.4vw,1.75rem)] leading-relaxed font-semibold text-[var(--ink-primary)]">
+            <p className="mt-6 text-[clamp(1.25rem,3.4vw,1.75rem)] leading-relaxed font-medium text-[var(--ink-primary)]">
               {currentStep.instruction}
             </p>
 
@@ -325,7 +325,7 @@ export function CookingMode({
       </div>
 
       <footer
-        className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3.5 shadow-[0_-2px_10px_rgba(0,0,0,0.06)] sm:px-6"
+        className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3.5 shadow-[0_-2px_10px_rgba(31,27,22,0.06)] sm:px-6"
         style={{ paddingBottom: "calc(0.875rem + env(safe-area-inset-bottom))" }}
       >
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
@@ -333,7 +333,7 @@ export function CookingMode({
             type="button"
             disabled={isFirst}
             onClick={goPrev}
-            className="ds-transition inline-flex min-h-12 items-center gap-1.5 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-40"
+            className="ds-transition inline-flex min-h-12 items-center gap-1.5 rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-40"
           >
             <IconChevronLeft className="h-4 w-4" />
             <span>Sebelumnya</span>
@@ -344,7 +344,7 @@ export function CookingMode({
               type="button"
               disabled={markingCooked}
               onClick={onCompleteCooked}
-              className="ds-transition inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60 sm:flex-none"
+              className="ds-transition inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60 sm:flex-none"
             >
               <IconCheck className="h-4 w-4" />
               <span>
@@ -357,7 +357,7 @@ export function CookingMode({
             <button
               type="button"
               onClick={goNext}
-              className="ds-transition inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] sm:flex-none"
+              className="ds-transition inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] sm:flex-none"
             >
               <span>Langkah Berikutnya</span>
               <IconChevronRight className="h-4 w-4" />

@@ -88,16 +88,16 @@ function StepCountdownTimer({ seconds }: { seconds: number }) {
   const finished = remaining === 0;
 
   return (
-    <div className="mt-2.5 flex flex-wrap items-center gap-2">
+    <div className="mt-3 flex flex-wrap items-center gap-2">
       <span
         aria-live="polite"
-        className={`tabular-nums inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold ${
+        className={`tabular-nums inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold ${
           finished
             ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)]"
-            : "border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-primary)]"
+            : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
         }`}
       >
-        <IconClock className="h-3.5 w-3.5" />
+        <IconClock className="h-3.5 w-3.5 text-[var(--spice)]" />
         <span>{finished ? "Timer selesai" : formatTimerClock(remaining)}</span>
       </span>
 
@@ -111,7 +111,7 @@ function StepCountdownTimer({ seconds }: { seconds: number }) {
             setRunning((prev) => !prev);
           }
         }}
-        className="ds-transition inline-flex min-h-11 items-center rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+        className="ds-transition inline-flex min-h-11 items-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
       >
         {running ? "Jeda" : finished ? "Ulangi" : "Mulai Timer"}
       </button>
@@ -123,7 +123,7 @@ function StepCountdownTimer({ seconds }: { seconds: number }) {
             setRunning(false);
             setRemaining(seconds);
           }}
-          className="ds-transition inline-flex min-h-11 items-center rounded-full px-3 text-xs font-medium text-[var(--ink-secondary)] underline hover:text-[var(--ink-primary)]"
+          className="ds-transition inline-flex min-h-11 items-center px-2 text-xs font-medium text-[var(--ink-secondary)] underline hover:text-[var(--ink-primary)]"
         >
           Reset
         </button>
@@ -294,11 +294,11 @@ export function RecipeDetailView({
   ).length;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-7">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           href="/"
-          className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+          className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-lg pr-3 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
         >
           <IconArrowLeft className="h-4 w-4" />
           <span>Kembali ke Koleksi</span>
@@ -308,30 +308,34 @@ export function RecipeDetailView({
           ref={deleteTriggerRef}
           type="button"
           onClick={() => setDeleteDialogOpen(true)}
-          className="ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--danger)] hover:border-[var(--danger-border)] hover:bg-[var(--danger-bg)]"
+          className="ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-[var(--danger)] hover:bg-[var(--danger-bg)]"
         >
           <IconTrash className="h-4 w-4" />
           <span>Hapus Resep</span>
         </button>
       </div>
 
-      <section className="overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+      <section
+        className={`grid grid-cols-1 gap-6 border-b border-[var(--border-hairline)] pb-7 ${
+          recipe.thumbnail_url ? "lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-9" : ""
+        }`}
+      >
         {recipe.thumbnail_url ? (
-          <div className="max-h-[320px] w-full overflow-hidden border-b border-[var(--border-hairline)]">
+          <div className="overflow-hidden rounded-xl border border-[var(--border-hairline)]">
             <RecipeCover
               title={recipe.title}
               thumbnailUrl={recipe.thumbnail_url}
               platformLabel={recipe.source_post?.platform ?? null}
-              aspectClass="aspect-[16/9] max-h-[320px]"
+              aspectClass="aspect-[4/3]"
               priority
             />
           </div>
         ) : null}
 
-        <div className="flex flex-col gap-4 p-5 sm:p-6">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs">
             <span
-              className={`inline-flex items-center rounded-md px-2.5 py-1 font-semibold ${
+              className={`inline-flex items-center rounded-md px-2 py-0.5 font-semibold ${
                 recipe.source_type === "ai_reconstructed"
                   ? "bg-[var(--ai-bg)] text-[var(--ai-ink)]"
                   : "bg-[var(--bg-subtle)] text-[var(--ink-secondary)]"
@@ -339,62 +343,19 @@ export function RecipeDetailView({
             >
               {formatSourceTypeLabel(recipe.source_type)}
             </span>
-            <span className="tabular-nums inline-flex items-center gap-1.5 text-[var(--ink-secondary)]">
+            <span className="tabular-nums inline-flex items-center gap-1 text-[var(--ink-secondary)]">
               <IconClock className="h-3.5 w-3.5" />
               {formatDurationMinutes(recipe.total_time_minutes)}
             </span>
-            <span className="tabular-nums inline-flex items-center gap-1.5 text-[var(--ink-secondary)]">
+            <span className="tabular-nums inline-flex items-center gap-1 text-[var(--ink-secondary)]">
               <IconUsers className="h-3.5 w-3.5" />
               {recipe.servings} porsi awal
             </span>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <h1 className="text-[clamp(1.5rem,3.5vw,2.125rem)] leading-tight font-bold tracking-tight text-[var(--ink-primary)]">
-              {recipe.title}
-            </h1>
-
-            <div className="flex shrink-0 items-center gap-2">
-              <button
-                type="button"
-                aria-label="Kurangi porsi"
-                disabled={targetServings <= 1}
-                onClick={() =>
-                  setTargetServings((prev) => Math.max(1, prev - 1))
-                }
-                className="ds-transition inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--accent)] text-lg font-bold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-40"
-              >
-                -
-              </button>
-              <span className="tabular-nums min-w-[70px] text-center text-sm font-bold text-[var(--ink-primary)]">
-                {targetServings} porsi
-              </span>
-              <button
-                type="button"
-                aria-label="Tambah porsi"
-                disabled={targetServings >= 20}
-                onClick={() =>
-                  setTargetServings((prev) => Math.min(20, prev + 1))
-                }
-                className="ds-transition inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--accent)] text-lg font-bold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-40"
-              >
-                +
-              </button>
-            </div>
-          </div>
-
-          {targetServings !== recipe.servings ? (
-            <div className="flex items-center justify-between rounded-xl bg-[var(--accent-soft)] px-3.5 py-2 text-xs text-[var(--accent-soft-ink)]">
-              <span>Takaran otomatis disesuaikan dari {recipe.servings} porsi awal.</span>
-              <button
-                type="button"
-                onClick={() => setTargetServings(recipe.servings || 2)}
-                className="font-bold underline"
-              >
-                Reset
-              </button>
-            </div>
-          ) : null}
+          <h1 className="font-editorial text-[clamp(1.75rem,4vw,2.65rem)] leading-[1.12] font-semibold tracking-tight text-[var(--ink-primary)]">
+            {recipe.title}
+          </h1>
 
           {recipe.description ? (
             <p className="max-w-2xl text-sm leading-7 text-[var(--ink-secondary)] sm:text-base">
@@ -403,11 +364,11 @@ export function RecipeDetailView({
           ) : null}
 
           {recipe.tags.length > 0 ? (
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {recipe.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-[var(--bg-subtle)] px-3 py-1 text-xs font-medium text-[var(--ink-secondary)]"
+                  className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink-secondary)]"
                 >
                   #{tag}
                 </span>
@@ -415,7 +376,7 @@ export function RecipeDetailView({
             </div>
           ) : null}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-4">
+          <div className="flex flex-wrap items-center gap-2 pt-1">
             <div
               role="group"
               aria-label="Status masak resep"
@@ -430,7 +391,7 @@ export function RecipeDetailView({
                     aria-pressed={active}
                     disabled={statusUpdating}
                     onClick={() => handleStatusChange(option)}
-                    className={`ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-medium ${
+                    className={`ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3.5 text-sm font-medium ${
                       active
                         ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent-soft-ink)]"
                         : "border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
@@ -448,10 +409,10 @@ export function RecipeDetailView({
                 href={recipe.source_post.canonical_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--accent-text)] hover:bg-[var(--bg-subtle)]"
+                className="ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-[var(--accent-text)] underline hover:opacity-80"
               >
-                <span>Buka Sumber ({recipe.source_post.platform})</span>
-                <IconExternalLink className="h-4 w-4" />
+                <span>Sumber ({recipe.source_post.platform})</span>
+                <IconExternalLink className="h-3.5 w-3.5" />
               </a>
             ) : null}
           </div>
@@ -461,7 +422,7 @@ export function RecipeDetailView({
       {justMergedVariant ? (
         <div
           role="status"
-          className="rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-4 py-3 text-sm font-medium text-[var(--accent-soft-ink)]"
+          className="rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] px-4 py-3 text-sm font-medium text-[var(--accent-soft-ink)]"
         >
           Varian resep berhasil digabungkan ke Catatan dapur di bawah.
         </div>
@@ -470,28 +431,71 @@ export function RecipeDetailView({
       {actionError ? (
         <div
           role="alert"
-          className="rounded-xl border border-[var(--danger-border)] bg-[var(--danger-bg)] px-4 py-3 text-sm text-[var(--danger)]"
+          className="rounded-lg border border-[var(--danger-border)] bg-[var(--danger-bg)] px-4 py-3 text-sm text-[var(--danger)]"
         >
           {actionError}
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,340px)_1fr] lg:items-start">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,330px)_1fr] lg:items-start">
         <section
           aria-labelledby="ingredients-heading"
-          className="flex flex-col gap-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
+          className="flex flex-col gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 lg:sticky lg:top-24"
         >
-          <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
-            <h2
-              id="ingredients-heading"
-              className="text-base font-bold text-[var(--ink-primary)]"
-            >
-              Bahan-bahan
-            </h2>
-            <span className="tabular-nums text-xs font-medium text-[var(--ink-secondary)]">
-              {checkedCount} dari {recipe.ingredients.length} bahan siap
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3.5">
+            <div>
+              <h2
+                id="ingredients-heading"
+                className="font-editorial text-xl font-semibold text-[var(--ink-primary)]"
+              >
+                Bahan-bahan
+              </h2>
+              <p className="tabular-nums mt-0.5 text-xs text-[var(--ink-secondary)]">
+                {checkedCount} dari {recipe.ingredients.length} bahan siap
+              </p>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="Kurangi porsi"
+                disabled={targetServings <= 1}
+                onClick={() =>
+                  setTargetServings((prev) => Math.max(1, prev - 1))
+                }
+                className="ds-transition inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--bg-canvas)] text-base font-bold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-40"
+              >
+                -
+              </button>
+              <span className="tabular-nums min-w-[58px] text-center text-xs font-bold text-[var(--ink-primary)]">
+                {targetServings} porsi
+              </span>
+              <button
+                type="button"
+                aria-label="Tambah porsi"
+                disabled={targetServings >= 20}
+                onClick={() =>
+                  setTargetServings((prev) => Math.min(20, prev + 1))
+                }
+                className="ds-transition inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--bg-canvas)] text-base font-bold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-40"
+              >
+                +
+              </button>
+            </div>
           </div>
+
+          {targetServings !== recipe.servings ? (
+            <div className="flex items-center justify-between gap-2 rounded-lg bg-[var(--accent-soft)] px-3 py-2 text-xs text-[var(--accent-soft-ink)]">
+              <span>Disesuaikan dari {recipe.servings} porsi awal.</span>
+              <button
+                type="button"
+                onClick={() => setTargetServings(recipe.servings || 2)}
+                className="font-bold underline"
+              >
+                Reset
+              </button>
+            </div>
+          ) : null}
 
           <ul className="flex flex-col divide-y divide-[var(--border-hairline)]">
             {recipe.ingredients.map((item) => {
@@ -544,47 +548,33 @@ export function RecipeDetailView({
           </ul>
         </section>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-8">
           <section
             aria-labelledby="steps-heading"
-            className="flex flex-col gap-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6"
+            className="flex flex-col gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-7"
           >
             <h2
               id="steps-heading"
-              className="border-b border-[var(--border-hairline)] pb-3 text-base font-bold text-[var(--ink-primary)]"
+              className="font-editorial border-b border-[var(--border-hairline)] pb-3 text-xl font-semibold text-[var(--ink-primary)]"
             >
               Langkah memasak
             </h2>
 
-            <ol className="flex flex-col">
-              {recipe.steps.map((step, index) => {
-                const durationLabel = step.timer_seconds
-                  ? `${Math.max(1, Math.round(step.timer_seconds / 60))} mnt`
-                  : `Step ${step.step_number}`;
+            <ol className="flex flex-col divide-y divide-[var(--border-hairline)]">
+              {recipe.steps.map((step) => {
+                const stepNum = String(step.step_number).padStart(2, "0");
 
                 return (
                   <li
                     key={step.id}
-                    className="relative flex gap-3.5 pb-6 last:pb-1 sm:gap-4"
+                    className="flex gap-4 py-5 first:pt-2 last:pb-1 sm:gap-5"
                   >
-                    <div className="tabular-nums w-14 shrink-0 pt-0.5 text-right text-xs font-semibold text-[var(--ink-secondary)]">
-                      {durationLabel}
-                    </div>
-
-                    <div className="relative flex flex-col items-center">
-                      <span
-                        aria-hidden="true"
-                        className="tabular-nums flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-xs font-bold text-[var(--accent-ink)]"
-                      >
-                        {step.step_number}
-                      </span>
-                      {index < recipe.steps.length - 1 ? (
-                        <span
-                          aria-hidden="true"
-                          className="mt-1 w-0 flex-1 border-l-2 border-dashed border-[var(--border-control)]"
-                        />
-                      ) : null}
-                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="font-editorial tabular-nums w-8 shrink-0 pt-0.5 text-xl font-medium italic text-[var(--spice)] sm:text-2xl"
+                    >
+                      {stepNum}
+                    </span>
 
                     <div className="min-w-0 flex-1">
                       <p className="text-base leading-7 text-[var(--ink-primary)]">
@@ -602,16 +592,16 @@ export function RecipeDetailView({
 
           <section
             aria-labelledby="notes-heading"
-            className="flex flex-col gap-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6"
+            className="flex flex-col gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-7"
           >
             <div>
               <h2
                 id="notes-heading"
-                className="text-base font-bold text-[var(--ink-primary)]"
+                className="font-editorial text-xl font-semibold text-[var(--ink-primary)]"
               >
                 Catatan dapur dan varian
               </h2>
-              <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
+              <p className="mt-1 text-sm text-[var(--ink-secondary)]">
                 Catat penyesuaian rasa setelah mencoba resep ini atau simpan
                 referensi video varian lain.
               </p>
@@ -631,13 +621,13 @@ export function RecipeDetailView({
                   value={noteInput}
                   onChange={(event) => setNoteInput(event.target.value)}
                   placeholder="Contoh: garam dikurangi setengah sendok, tambah cabe rawit"
-                  className="min-h-11 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-subtle)] px-3.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]"
+                  className="min-h-11 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={savingNote || !noteInput.trim()}
-                className="ds-transition inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-50"
+                className="ds-transition inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-50"
               >
                 {savingNote ? "Menyimpan..." : "Tambah Catatan"}
               </button>
@@ -681,7 +671,7 @@ export function RecipeDetailView({
                         type="button"
                         aria-label="Hapus catatan"
                         onClick={() => handleDeleteNote(item.id)}
-                        className="ds-transition inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-[var(--ink-secondary)] hover:text-[var(--danger)]"
+                        className="ds-transition inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-[var(--ink-secondary)] hover:bg-[var(--danger-bg)] hover:text-[var(--danger)]"
                       >
                         <IconTrash className="h-4 w-4" />
                       </button>
@@ -695,13 +685,13 @@ export function RecipeDetailView({
       </div>
 
       {recipe.steps.length > 0 ? (
-        <div className="sticky bottom-[74px] z-20 rounded-2xl bg-[var(--header-band)] p-3.5 text-[var(--header-band-ink)] shadow-lg md:bottom-4">
+        <div className="sticky bottom-[74px] z-20 rounded-xl bg-[var(--band-dark)] p-3.5 text-[var(--band-dark-ink)] shadow-lg md:bottom-4">
           <div className="flex flex-wrap items-center justify-between gap-3 px-1">
             <div className="tabular-nums">
-              <p className="text-xs text-[var(--header-band-muted)]">
+              <p className="text-xs text-[var(--band-dark-muted)]">
                 Siap di dapur · {targetServings} porsi
               </p>
-              <p className="text-sm font-bold text-[var(--header-band-ink)]">
+              <p className="font-editorial text-base font-semibold text-[var(--band-dark-ink)]">
                 {recipe.steps.length} langkah ·{" "}
                 {formatDurationMinutes(recipe.total_time_minutes)}
               </p>
@@ -710,7 +700,7 @@ export function RecipeDetailView({
               ref={cookingTriggerRef}
               type="button"
               onClick={() => setCookingModeOpen(true)}
-              className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-[#144928] hover:bg-[#E6F4EA]"
+              className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#FAF6EF] px-5 text-sm font-semibold text-[#16462A] hover:bg-[#E7F2E9]"
             >
               <IconPlay className="h-4 w-4" />
               <span>Mulai Masak</span>
@@ -748,10 +738,10 @@ export function RecipeDetailView({
             }
           }}
         >
-          <div className="w-full max-w-sm rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 shadow-lg">
+          <div className="w-full max-w-sm rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-lg">
             <h2
               id="delete-dialog-title"
-              className="text-base font-semibold text-[var(--ink-primary)]"
+              className="font-editorial text-lg font-semibold text-[var(--ink-primary)]"
             >
               Hapus resep ini?
             </h2>
@@ -768,7 +758,7 @@ export function RecipeDetailView({
                   setDeleteDialogOpen(false);
                   deleteTriggerRef.current?.focus();
                 }}
-                className="ds-transition inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
               >
                 Batal
               </button>
@@ -776,7 +766,7 @@ export function RecipeDetailView({
                 type="button"
                 disabled={deleting}
                 onClick={handleDeleteRecipe}
-                className="ds-transition inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--danger-border)] bg-[var(--danger-bg)] px-4 text-sm font-semibold text-[var(--danger)] hover:opacity-90 disabled:opacity-60"
+                className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--danger-border)] bg-[var(--danger-bg)] px-4 text-sm font-semibold text-[var(--danger)] hover:opacity-90 disabled:opacity-60"
               >
                 {deleting ? "Menghapus..." : "Ya, Hapus"}
               </button>

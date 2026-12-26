@@ -48,36 +48,32 @@ async function SavePageContent({
     const returnTo = query.toString() ? `/save?${query.toString()}` : "/save";
 
     return (
-      <AppShell
-        userEmail={null}
-        headerBandContent={
-          <div className="mx-auto max-w-lg py-2">
-            <h1 className="text-[clamp(1.4rem,3vw,1.85rem)] font-bold tracking-tight text-[var(--header-band-ink)]">
+      <AppShell userEmail={null}>
+        <section className="mx-auto flex max-w-lg flex-col gap-5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:my-6 sm:p-8">
+          <div>
+            <h1 className="font-editorial text-2xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-[1.75rem]">
               Masuk untuk menyimpan resep
             </h1>
-            <p className="mt-1 text-sm text-[var(--header-band-muted)]">
+            <p className="mt-2 text-sm leading-6 text-[var(--ink-secondary)]">
               {parsed
                 ? `Tautan ${parsed.platform} sudah tertangkap. Masuk dulu supaya hasilnya tersimpan langsung ke koleksi pribadimu.`
                 : "Masuk dengan akun DapurSimpan agar tautan, caption, atau foto masakan bisa diracik dan disimpan."}
             </p>
+            <p className="mt-2 text-sm leading-6 text-[var(--ink-secondary)]">
+              Setelah masuk, kamu akan langsung kembali ke halaman ini tanpa
+              kehilangan tautan yang dibagikan.
+            </p>
           </div>
-        }
-      >
-        <section className="mx-auto flex max-w-lg flex-col gap-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
-          <p className="text-sm leading-6 text-[var(--ink-secondary)]">
-            Setelah masuk, kamu akan langsung kembali ke halaman ini tanpa
-            kehilangan tautan yang dibagikan.
-          </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href={`/login?next=${encodeURIComponent(returnTo)}`}
-              className="ds-transition inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+              className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
             >
               Masuk dan Lanjutkan
             </Link>
             <Link
               href={`/login?mode=register&next=${encodeURIComponent(returnTo)}`}
-              className="ds-transition inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+              className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
             >
               Buat Akun Baru
             </Link>
@@ -88,26 +84,25 @@ async function SavePageContent({
   }
 
   return (
-    <AppShell
-      userEmail={user.email ?? null}
-      headerBandContent={
-        <div className="py-2">
-          <h1 className="text-[clamp(1.4rem,3vw,1.9rem)] font-bold tracking-tight text-[var(--header-band-ink)]">
+    <AppShell userEmail={user.email ?? null}>
+      <div className="flex flex-col gap-6">
+        <header className="flex flex-col gap-1">
+          <h1 className="font-editorial text-[clamp(1.75rem,4vw,2.4rem)] leading-tight font-semibold tracking-tight text-[var(--ink-primary)]">
             Simpan Resep
           </h1>
-          <p className="mt-0.5 text-sm text-[var(--header-band-muted)]">
-            Tarik otomatis dari tautan TikTok/IG/YouTube, tempel caption atau
-            foto, atau tulis manual.
+          <p className="text-sm leading-6 text-[var(--ink-secondary)]">
+            Tarik otomatis dari tautan TikTok, Instagram, atau YouTube, tempel
+            caption dan foto, atau catat manual.
           </p>
-        </div>
-      }
-    >
-      <RecipeSaveWorkbench
-        initialSourceUrl={initialSourceUrl}
-        initialCaption={remainingText}
-        detectedPlatform={parsed?.platform ?? null}
-        fromShareTarget={hasSharedPayload}
-      />
+        </header>
+
+        <RecipeSaveWorkbench
+          initialSourceUrl={initialSourceUrl}
+          initialCaption={remainingText}
+          detectedPlatform={parsed?.platform ?? null}
+          fromShareTarget={hasSharedPayload}
+        />
+      </div>
     </AppShell>
   );
 }

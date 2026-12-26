@@ -734,16 +734,16 @@ export function RecipeSaveWorkbench({
       {fromShareTarget ? (
         <section
           aria-label="Informasi tautan dari menu Share"
-          className="rounded-2xl border border-[var(--accent)] bg-[var(--accent-soft)] p-4 text-sm text-[var(--accent-soft-ink)]"
+          className="rounded-xl border border-[var(--border-hairline)] border-l-4 border-l-[var(--accent)] bg-[var(--bg-surface)] p-4 text-sm"
         >
-          <p className="font-semibold">
+          <p className="font-semibold text-[var(--ink-primary)]">
             Tautan diterima dari menu Share
             {detectedPlatform && detectedPlatform !== "manual"
               ? ` (${detectedPlatform})`
               : ""}
           </p>
-          <p className="mt-1 leading-6">
-            Klik <strong>Tarik Resep Otomatis</strong> di bawah untuk memproses
+          <p className="mt-1 leading-6 text-[var(--ink-secondary)]">
+            Klik <strong className="text-[var(--ink-primary)]">Tarik Resep Otomatis</strong> di bawah untuk memproses
             tautan lewat worker yt-dlp, atau pindah ke tab Teks / Foto bila
             postingan bersifat privat.
           </p>
@@ -753,17 +753,17 @@ export function RecipeSaveWorkbench({
       <div
         role="tablist"
         aria-label="Cara memasukkan resep"
-        className="grid max-w-lg grid-cols-3 gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1"
+        className="flex items-center gap-2 border-b border-[var(--border-hairline)] sm:gap-6"
       >
         <button
           type="button"
           role="tab"
           aria-selected={inputMode === "url"}
           onClick={() => setInputMode("url")}
-          className={`ds-transition min-h-11 rounded-full px-3 text-xs font-semibold sm:text-sm ${
+          className={`ds-transition -mb-px min-h-11 border-b-2 px-2 text-sm whitespace-nowrap sm:px-1 ${
             inputMode === "url"
-              ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] ring-1 ring-[var(--border-control)]"
-              : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              ? "border-[var(--accent)] font-semibold text-[var(--ink-primary)]"
+              : "border-transparent font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
           }`}
         >
           Tarik URL
@@ -773,13 +773,13 @@ export function RecipeSaveWorkbench({
           role="tab"
           aria-selected={inputMode === "extract"}
           onClick={() => setInputMode("extract")}
-          className={`ds-transition min-h-11 rounded-full px-3 text-xs font-semibold sm:text-sm ${
+          className={`ds-transition -mb-px min-h-11 border-b-2 px-2 text-sm whitespace-nowrap sm:px-1 ${
             inputMode === "extract"
-              ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] ring-1 ring-[var(--border-control)]"
-              : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              ? "border-[var(--accent)] font-semibold text-[var(--ink-primary)]"
+              : "border-transparent font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
           }`}
         >
-          Teks / Foto
+          Teks &amp; Foto
         </button>
         <button
           type="button"
@@ -791,10 +791,10 @@ export function RecipeSaveWorkbench({
               setDraft((prev) => ({ ...prev, sourceType: "manual" }));
             }
           }}
-          className={`ds-transition min-h-11 rounded-full px-3 text-xs font-semibold sm:text-sm ${
+          className={`ds-transition -mb-px min-h-11 border-b-2 px-2 text-sm whitespace-nowrap sm:px-1 ${
             inputMode === "manual"
-              ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] ring-1 ring-[var(--border-control)]"
-              : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              ? "border-[var(--accent)] font-semibold text-[var(--ink-primary)]"
+              : "border-transparent font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
           }`}
         >
           Tulis Manual
@@ -802,7 +802,7 @@ export function RecipeSaveWorkbench({
       </div>
 
       {inputMode === "url" ? (
-        <section className="flex flex-col gap-5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6">
+        <section className="flex flex-col gap-5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6">
           <form onSubmit={handleAutoIngestUrl} noValidate className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
               <label
@@ -819,16 +819,16 @@ export function RecipeSaveWorkbench({
                   value={sourceUrl}
                   onChange={(event) => setSourceUrl(event.target.value)}
                   placeholder="https://www.youtube.com/shorts/... atau vt.tiktok.com/..."
-                  className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-subtle)] pr-4 pl-10 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]"
+                  className="min-h-12 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] pr-4 pl-10 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]"
                 />
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
               <button
                 type="submit"
                 disabled={ingestingUrl || checkingDuplicate}
-                className="ds-transition inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60"
+                className="ds-transition inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60 sm:w-auto"
               >
                 {ingestingUrl
                   ? "Menarik dan meracik resep..."
@@ -837,7 +837,7 @@ export function RecipeSaveWorkbench({
               <button
                 type="button"
                 onClick={() => setInputMode("extract")}
-                className="ds-transition inline-flex min-h-11 items-center rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                className="ds-transition inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] sm:w-auto"
               >
                 Atau tempel caption / foto
               </button>
@@ -851,39 +851,30 @@ export function RecipeSaveWorkbench({
               aria-live="polite"
               className="border-t border-[var(--border-hairline)] pt-5"
             >
-              <ol className="flex flex-col">
+              <ol className="flex flex-col divide-y divide-[var(--border-hairline)]">
                 {timelineItems.map((item, idx) => {
                   const state = ingestProgress[item.key];
-                  const dotClass =
+                  const badgeClass =
                     state === "done"
                       ? "bg-[var(--accent)] text-[var(--accent-ink)]"
                       : state === "active"
-                        ? "border-2 border-[var(--accent)] bg-[var(--accent-soft)]"
+                        ? "border-2 border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)]"
                         : state === "error"
                           ? "bg-[var(--danger-border)] text-white"
-                          : "border-2 border-[var(--border-control)] bg-[var(--bg-surface)]";
+                          : "border border-[var(--border-control)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)]";
 
                   return (
-                    <li key={item.key} className="relative flex gap-4 pb-5 last:pb-0">
-                      <div className="w-16 shrink-0 pt-0.5 text-right text-xs font-semibold text-[var(--ink-secondary)]">
-                        {item.stepLabel}
-                      </div>
-                      <div className="relative flex flex-col items-center">
-                        <span
-                          aria-hidden="true"
-                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${dotClass}`}
-                        >
-                          {state === "done" ? (
-                            <IconCheck className="h-3 w-3" />
-                          ) : null}
-                        </span>
-                        {idx < timelineItems.length - 1 ? (
-                          <span
-                            aria-hidden="true"
-                            className="mt-1 w-0 flex-1 border-l-2 border-dashed border-[var(--border-control)]"
-                          />
-                        ) : null}
-                      </div>
+                    <li key={item.key} className="flex items-start gap-3.5 py-3 first:pt-0 last:pb-0">
+                      <span
+                        aria-hidden="true"
+                        className={`tabular-nums mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${badgeClass}`}
+                      >
+                        {state === "done" ? (
+                          <IconCheck className="h-3.5 w-3.5" />
+                        ) : (
+                          idx + 1
+                        )}
+                      </span>
                       <div className="min-w-0 flex-1">
                         <p
                           className={`text-sm font-semibold ${
@@ -908,7 +899,7 @@ export function RecipeSaveWorkbench({
           ) : null}
 
           {mediaStageNote ? (
-            <div className="rounded-xl bg-[var(--accent-soft)] px-4 py-3 text-sm text-[var(--accent-soft-ink)]">
+            <div className="rounded-lg bg-[var(--accent-soft)] px-4 py-3 text-sm text-[var(--accent-soft-ink)]">
               {mediaStageNote}
             </div>
           ) : null}
@@ -916,14 +907,14 @@ export function RecipeSaveWorkbench({
           {ingestError ? (
             <div
               role="alert"
-              className="flex flex-col items-start gap-3 rounded-xl border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4 text-sm text-[var(--danger)]"
+              className="flex flex-col items-start gap-3 rounded-lg border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4 text-sm text-[var(--danger)]"
             >
               <p className="leading-6">{ingestError}</p>
               {fallbackSuggested ? (
                 <button
                   type="button"
                   onClick={() => setInputMode("extract")}
-                  className="ds-transition inline-flex min-h-11 items-center rounded-full border border-[var(--danger-border)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--danger)] hover:bg-[var(--bg-subtle)]"
+                  className="ds-transition inline-flex min-h-11 items-center rounded-lg border border-[var(--danger-border)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--danger)] hover:bg-[var(--bg-subtle)]"
                 >
                   Lanjut dengan Tempel Caption / Screenshot
                 </button>
@@ -937,7 +928,7 @@ export function RecipeSaveWorkbench({
         <form
           onSubmit={handleExtract}
           noValidate
-          className="flex flex-col gap-5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6"
+          className="flex flex-col gap-5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6"
         >
           <div className="flex flex-col gap-1.5">
             <label
@@ -952,7 +943,7 @@ export function RecipeSaveWorkbench({
               value={sourceUrl}
               onChange={(event) => setSourceUrl(event.target.value)}
               placeholder="https://www.instagram.com/reel/... atau link TikTok"
-              className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-subtle)] px-4 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]"
+              className="min-h-12 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]"
             />
           </div>
 
@@ -969,7 +960,7 @@ export function RecipeSaveWorkbench({
               value={caption}
               onChange={(event) => setCaption(event.target.value)}
               placeholder="Tempel caption dari postingan, atau cukup tulis nama makanan yang ingin dibuatkan resepnya (contoh: Ayam goreng bawang putih crispy 2 porsi)"
-              className="w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-subtle)] p-3.5 text-base leading-6 text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] p-3.5 text-base leading-6 text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]"
             />
           </div>
 
@@ -983,7 +974,7 @@ export function RecipeSaveWorkbench({
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <label
                 htmlFor="recipe-image"
-                className="ds-transition inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                className="ds-transition inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
               >
                 <IconImage className="h-4 w-4" />
                 <span>{imageFile ? "Ganti Foto" : "Pilih Foto / Screenshot"}</span>
@@ -1014,7 +1005,7 @@ export function RecipeSaveWorkbench({
             </div>
 
             {imagePreviewUrl ? (
-              <div className="mt-1 aspect-[4/3] w-full max-w-xs overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]">
+              <div className="mt-1 aspect-[4/3] w-full max-w-xs overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={imagePreviewUrl}
@@ -1030,7 +1021,7 @@ export function RecipeSaveWorkbench({
           {extractError ? (
             <div
               role="alert"
-              className="rounded-xl border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3.5 py-2.5 text-sm text-[var(--danger)]"
+              className="rounded-lg border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3.5 py-2.5 text-sm text-[var(--danger)]"
             >
               {extractError}
             </div>
@@ -1040,7 +1031,7 @@ export function RecipeSaveWorkbench({
             <button
               type="submit"
               disabled={extracting || checkingDuplicate}
-              className="ds-transition inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60"
+              className="ds-transition inline-flex min-h-12 items-center justify-center rounded-lg bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60"
             >
               {extracting
                 ? "Membaca bahan dan langkah..."
@@ -1085,11 +1076,11 @@ export function RecipeSaveWorkbench({
         <form
           onSubmit={handleSaveRecipe}
           noValidate
-          className="flex flex-col gap-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6"
+          className="flex flex-col gap-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-7"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-4">
             <div>
-              <h2 className="text-lg font-bold text-[var(--ink-primary)]">
+              <h2 className="font-editorial text-xl font-semibold text-[var(--ink-primary)]">
                 {hasExtracted
                   ? "Periksa Hasil Racikan Sebelum Disimpan"
                   : "Tulis Resep Manual"}
@@ -1111,7 +1102,7 @@ export function RecipeSaveWorkbench({
           </div>
 
           {thumbnailUrl ? (
-            <div className="max-w-xs overflow-hidden rounded-xl border border-[var(--border-hairline)]">
+            <div className="max-w-xs overflow-hidden rounded-lg border border-[var(--border-hairline)]">
               <RecipeCover
                 title={draft.title || "Resep baru"}
                 thumbnailUrl={thumbnailUrl}
@@ -1121,7 +1112,7 @@ export function RecipeSaveWorkbench({
           ) : null}
 
           {draft.sourceType === "ai_reconstructed" ? (
-            <div className="rounded-xl bg-[var(--ai-bg)] px-3.5 py-2.5 text-sm text-[var(--ai-ink)]">
+            <div className="rounded-lg bg-[var(--ai-bg)] px-3.5 py-2.5 text-sm text-[var(--ai-ink)]">
               Takaran di bawah diperkirakan AI karena sumber tidak mencantumkan
               resep lengkap. Sesuaikan lagi dengan seleramu sebelum disimpan.
             </div>
@@ -1145,7 +1136,7 @@ export function RecipeSaveWorkbench({
                   setDraft((prev) => ({ ...prev, title: event.target.value }));
                 }}
                 placeholder="Nama masakan"
-                className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-subtle)] px-3.5 text-base text-[var(--ink-primary)]"
+                className="min-h-12 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-base text-[var(--ink-primary)]"
               />
             </div>
 
@@ -1167,7 +1158,7 @@ export function RecipeSaveWorkbench({
                   }))
                 }
                 placeholder="Ringkasan rasa atau konteks masakan"
-                className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-subtle)] px-3.5 text-base text-[var(--ink-primary)]"
+                className="min-h-12 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-base text-[var(--ink-primary)]"
               />
             </div>
 
@@ -1188,7 +1179,7 @@ export function RecipeSaveWorkbench({
                     setSourceUrl(event.target.value);
                   }}
                   placeholder="https://..."
-                  className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-subtle)] px-3.5 text-base text-[var(--ink-primary)]"
+                  className="min-h-12 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-base text-[var(--ink-primary)]"
                 />
               </div>
             ) : null}
@@ -1209,7 +1200,7 @@ export function RecipeSaveWorkbench({
                 onChange={(event) =>
                   setDraft((prev) => ({ ...prev, servings: event.target.value }))
                 }
-                className="tabular-nums min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-subtle)] px-3.5 text-base text-[var(--ink-primary)]"
+                className="tabular-nums min-h-12 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-base text-[var(--ink-primary)]"
               />
             </div>
 
@@ -1233,7 +1224,7 @@ export function RecipeSaveWorkbench({
                   }))
                 }
                 placeholder="Contoh: 25"
-                className="tabular-nums min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-subtle)] px-3.5 text-base text-[var(--ink-primary)]"
+                className="tabular-nums min-h-12 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-base text-[var(--ink-primary)]"
               />
             </div>
           </div>
@@ -1245,7 +1236,7 @@ export function RecipeSaveWorkbench({
             {draft.ingredients.map((item, index) => (
               <div
                 key={item.key}
-                className="grid grid-cols-1 gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 sm:grid-cols-[1.5fr_0.6fr_0.7fr_1fr_auto]"
+                className="grid grid-cols-1 gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 sm:grid-cols-[1.5fr_0.6fr_0.7fr_1fr_auto]"
               >
                 <div className="flex flex-col gap-1">
                   <label
@@ -1269,7 +1260,7 @@ export function RecipeSaveWorkbench({
                       }))
                     }
                     placeholder="bawang putih"
-                    className="min-h-11 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--ink-primary)]"
+                    className="min-h-11 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--ink-primary)]"
                   />
                 </div>
 
@@ -1296,7 +1287,7 @@ export function RecipeSaveWorkbench({
                       }))
                     }
                     placeholder="3"
-                    className="tabular-nums min-h-11 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--ink-primary)]"
+                    className="tabular-nums min-h-11 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--ink-primary)]"
                   />
                 </div>
 
@@ -1322,7 +1313,7 @@ export function RecipeSaveWorkbench({
                       }))
                     }
                     placeholder="siung"
-                    className="min-h-11 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--ink-primary)]"
+                    className="min-h-11 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--ink-primary)]"
                   />
                 </div>
 
@@ -1348,7 +1339,7 @@ export function RecipeSaveWorkbench({
                       }))
                     }
                     placeholder="cincang halus"
-                    className="min-h-11 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--ink-primary)]"
+                    className="min-h-11 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--ink-primary)]"
                   />
                 </div>
 
@@ -1365,7 +1356,7 @@ export function RecipeSaveWorkbench({
                         ),
                       }))
                     }
-                    className="ds-transition inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--danger-border)] hover:text-[var(--danger)] disabled:opacity-40"
+                    className="ds-transition inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--danger-border)] hover:text-[var(--danger)] disabled:opacity-40"
                   >
                     <IconTrash className="h-4 w-4" />
                   </button>
@@ -1391,7 +1382,7 @@ export function RecipeSaveWorkbench({
                     ],
                   }))
                 }
-                className="ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                className="ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
               >
                 <IconPlus className="h-4 w-4" />
                 <span>Tambah Bahan</span>
@@ -1406,7 +1397,7 @@ export function RecipeSaveWorkbench({
             {draft.steps.map((step, index) => (
               <div
                 key={step.key}
-                className="grid grid-cols-1 gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 sm:grid-cols-[1fr_130px_auto]"
+                className="grid grid-cols-1 gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 sm:grid-cols-[1fr_130px_auto]"
               >
                 <div className="flex flex-col gap-1">
                   <label
@@ -1430,7 +1421,7 @@ export function RecipeSaveWorkbench({
                       }))
                     }
                     placeholder="Tulis instruksi memasak..."
-                    className="w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] p-2.5 text-sm leading-5 text-[var(--ink-primary)]"
+                    className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] p-2.5 text-sm leading-5 text-[var(--ink-primary)]"
                   />
                 </div>
 
@@ -1457,7 +1448,7 @@ export function RecipeSaveWorkbench({
                       }))
                     }
                     placeholder="Opsional"
-                    className="tabular-nums min-h-11 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--ink-primary)]"
+                    className="tabular-nums min-h-11 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--ink-primary)]"
                   />
                 </div>
 
@@ -1472,7 +1463,7 @@ export function RecipeSaveWorkbench({
                         steps: prev.steps.filter((row) => row.key !== step.key),
                       }))
                     }
-                    className="ds-transition inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--danger-border)] hover:text-[var(--danger)] disabled:opacity-40"
+                    className="ds-transition inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--danger-border)] hover:text-[var(--danger)] disabled:opacity-40"
                   >
                     <IconTrash className="h-4 w-4" />
                   </button>
@@ -1496,7 +1487,7 @@ export function RecipeSaveWorkbench({
                     ],
                   }))
                 }
-                className="ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                className="ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
               >
                 <IconPlus className="h-4 w-4" />
                 <span>Tambah Langkah</span>
@@ -1519,14 +1510,14 @@ export function RecipeSaveWorkbench({
                 setDraft((prev) => ({ ...prev, tagsText: event.target.value }))
               }
               placeholder="ayam, 15menit, pedas, anak-kos"
-              className="min-h-12 w-full rounded-xl border border-[var(--border-control)] bg-[var(--bg-subtle)] px-3.5 text-base text-[var(--ink-primary)]"
+              className="min-h-12 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-base text-[var(--ink-primary)]"
             />
           </div>
 
           {saveError ? (
             <div
               role="alert"
-              className="rounded-xl border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3.5 py-2.5 text-sm text-[var(--danger)]"
+              className="rounded-lg border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3.5 py-2.5 text-sm text-[var(--danger)]"
             >
               {saveError}
             </div>
@@ -1536,7 +1527,7 @@ export function RecipeSaveWorkbench({
             <button
               type="submit"
               disabled={saving || checkingDuplicate}
-              className="ds-transition inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60"
+              className="ds-transition inline-flex min-h-12 items-center justify-center rounded-lg bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60"
             >
               {checkingDuplicate
                 ? "Mengecek kemiripan..."
@@ -1548,7 +1539,7 @@ export function RecipeSaveWorkbench({
             </button>
             <Link
               href="/"
-              className="ds-transition inline-flex min-h-11 items-center rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+              className="ds-transition inline-flex min-h-11 items-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
             >
               Batal
             </Link>

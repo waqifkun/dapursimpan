@@ -15,15 +15,10 @@ import { useTheme } from "@/components/theme-provider";
 
 interface AppShellProps {
   userEmail: string | null;
-  headerBandContent?: ReactNode;
   children: ReactNode;
 }
 
-export function AppShell({
-  userEmail,
-  headerBandContent,
-  children,
-}: AppShellProps) {
+export function AppShell({ userEmail, children }: AppShellProps) {
   const pathname = usePathname();
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
@@ -68,50 +63,52 @@ export function AppShell({
     <div className="flex min-h-dvh flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--accent-ink)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--accent-ink)]"
       >
         Lewati ke konten utama
       </a>
 
-      <header className="sticky top-0 z-30 bg-[var(--header-band)] text-[var(--header-band-ink)]">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
-          <Link
-            href="/"
-            className="ds-transition inline-flex min-h-11 items-center gap-2.5 rounded-md pr-2 text-base font-bold tracking-tight text-[var(--header-band-ink)] hover:opacity-90"
-          >
-            <MonogramMark inverted className="h-9 w-9" />
-            <span>DapurSimpan</span>
-          </Link>
-
-          <nav
-            aria-label="Navigasi utama"
-            className="hidden items-center gap-1.5 md:flex"
-          >
+      <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="flex items-center gap-6 lg:gap-8">
             <Link
               href="/"
-              aria-current={isCollectionActive ? "page" : undefined}
-              className={`ds-transition inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium ${
-                isCollectionActive
-                  ? "bg-white text-[#144928] font-semibold"
-                  : "text-[var(--header-band-muted)] hover:bg-white/15 hover:text-[var(--header-band-ink)]"
-              }`}
+              className="ds-transition inline-flex min-h-11 items-center gap-2.5 rounded-lg pr-1 hover:opacity-85"
             >
-              <IconCollection className="h-4 w-4 shrink-0" />
-              <span>Koleksi</span>
+              <MonogramMark className="h-9 w-9" />
+              <span className="font-editorial text-xl font-semibold tracking-tight text-[var(--ink-primary)]">
+                DapurSimpan
+              </span>
             </Link>
-            <Link
-              href="/save"
-              aria-current={isSaveActive ? "page" : undefined}
-              className={`ds-transition inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium ${
-                isSaveActive
-                  ? "bg-white text-[#144928] font-semibold"
-                  : "text-[var(--header-band-muted)] hover:bg-white/15 hover:text-[var(--header-band-ink)]"
-              }`}
+
+            <nav
+              aria-label="Navigasi utama"
+              className="hidden h-16 items-stretch gap-6 md:flex"
             >
-              <IconPlus className="h-4 w-4 shrink-0" />
-              <span>Simpan Resep</span>
-            </Link>
-          </nav>
+              <Link
+                href="/"
+                aria-current={isCollectionActive ? "page" : undefined}
+                className={`ds-transition inline-flex items-center border-b-2 px-1 text-sm whitespace-nowrap ${
+                  isCollectionActive
+                    ? "border-[var(--accent)] font-semibold text-[var(--ink-primary)]"
+                    : "border-transparent font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                Koleksi
+              </Link>
+              <Link
+                href="/save"
+                aria-current={isSaveActive ? "page" : undefined}
+                className={`ds-transition inline-flex items-center border-b-2 px-1 text-sm whitespace-nowrap ${
+                  isSaveActive
+                    ? "border-[var(--accent)] font-semibold text-[var(--ink-primary)]"
+                    : "border-transparent font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                Simpan Resep
+              </Link>
+            </nav>
+          </div>
 
           <div className="flex items-center gap-2">
             <button
@@ -120,7 +117,7 @@ export function AppShell({
               aria-label={
                 theme === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap"
               }
-              className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 text-sm font-medium text-[var(--header-band-ink)] hover:bg-white/20"
+              className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-lg border border-transparent px-3 text-sm font-medium text-[var(--ink-secondary)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
             >
               {theme === "dark" ? (
                 <>
@@ -135,11 +132,11 @@ export function AppShell({
               )}
             </button>
 
-            <div className="hidden items-center gap-2 md:flex">
+            <div className="hidden items-center gap-2.5 md:flex">
               {userEmail ? (
                 <>
                   <span
-                    className="max-w-[160px] truncate text-sm text-[var(--header-band-muted)]"
+                    className="hidden max-w-[165px] truncate text-xs font-medium text-[var(--ink-secondary)] lg:inline"
                     title={userEmail}
                   >
                     {userEmail}
@@ -148,7 +145,7 @@ export function AppShell({
                     type="button"
                     onClick={handleSignOut}
                     disabled={signingOut}
-                    className="ds-transition inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-3.5 text-sm font-medium text-[var(--header-band-ink)] hover:bg-white/20 disabled:opacity-60"
+                    className="ds-transition inline-flex min-h-11 items-center whitespace-nowrap rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-60"
                   >
                     {signingOut ? "Keluar..." : "Keluar"}
                   </button>
@@ -157,7 +154,7 @@ export function AppShell({
                 <Link
                   href="/login"
                   aria-current={isLoginActive ? "page" : undefined}
-                  className="ds-transition inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-white px-4 text-sm font-semibold text-[#144928] hover:bg-[#E6F4EA]"
+                  className="ds-transition inline-flex min-h-11 items-center whitespace-nowrap rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
                 >
                   Masuk
                 </Link>
@@ -167,38 +164,34 @@ export function AppShell({
         </div>
       </header>
 
-      {headerBandContent ? (
-        <div className="bg-[var(--header-band)] pb-10 pt-2 text-[var(--header-band-ink)]">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6">{headerBandContent}</div>
-        </div>
-      ) : null}
-
       <main
         id="main-content"
-        className={`mx-auto w-full max-w-5xl flex-1 pb-28 md:pb-14 ${
-          headerBandContent
-            ? "-mt-6 rounded-t-[28px] bg-[var(--bg-canvas)] px-4 pt-6 sm:px-6"
-            : "px-4 pt-6 sm:px-6 md:pt-8"
-        }`}
+        className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-28 sm:px-6 md:pt-9 md:pb-16"
       >
         {children}
       </main>
 
       <nav
         aria-label="Navigasi bawah mobile"
-        className="fixed right-0 bottom-0 left-0 z-30 rounded-t-2xl border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-[0_-4px_14px_rgba(0,0,0,0.08)] md:hidden"
+        className="fixed right-0 bottom-0 left-0 z-30 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-[0_-4px_18px_rgba(31,27,22,0.06)] md:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <div className="mx-auto grid h-16 max-w-lg grid-cols-3 gap-1 px-3">
+        <div className="mx-auto grid h-16 max-w-lg grid-cols-3 px-2">
           <Link
             href="/"
             aria-current={isCollectionActive ? "page" : undefined}
-            className={`ds-transition flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-medium ${
+            className={`ds-transition relative flex min-h-11 flex-col items-center justify-center gap-1 text-xs ${
               isCollectionActive
-                ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent-soft-ink)]"
-                : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                ? "font-semibold text-[var(--accent-text)]"
+                : "font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
             }`}
           >
+            {isCollectionActive ? (
+              <span
+                aria-hidden="true"
+                className="absolute top-0 right-6 left-6 h-0.5 bg-[var(--accent)]"
+              />
+            ) : null}
             <IconCollection className="h-5 w-5" />
             <span>Koleksi</span>
           </Link>
@@ -206,12 +199,18 @@ export function AppShell({
           <Link
             href="/save"
             aria-current={isSaveActive ? "page" : undefined}
-            className={`ds-transition flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-medium ${
+            className={`ds-transition relative flex min-h-11 flex-col items-center justify-center gap-1 text-xs ${
               isSaveActive
-                ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent-soft-ink)]"
-                : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                ? "font-semibold text-[var(--accent-text)]"
+                : "font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
             }`}
           >
+            {isSaveActive ? (
+              <span
+                aria-hidden="true"
+                className="absolute top-0 right-6 left-6 h-0.5 bg-[var(--accent)]"
+              />
+            ) : null}
             <IconPlus className="h-5 w-5" />
             <span>Simpan</span>
           </Link>
@@ -223,7 +222,7 @@ export function AppShell({
               onClick={() => setAccountOpen(true)}
               aria-expanded={accountOpen}
               aria-haspopup="dialog"
-              className="ds-transition flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              className="ds-transition flex min-h-11 flex-col items-center justify-center gap-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
             >
               <IconUser className="h-5 w-5" />
               <span>Akun</span>
@@ -232,12 +231,18 @@ export function AppShell({
             <Link
               href="/login"
               aria-current={isLoginActive ? "page" : undefined}
-              className={`ds-transition flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-medium ${
+              className={`ds-transition relative flex min-h-11 flex-col items-center justify-center gap-1 text-xs ${
                 isLoginActive
-                  ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent-soft-ink)]"
-                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                  ? "font-semibold text-[var(--accent-text)]"
+                  : "font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
             >
+              {isLoginActive ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 right-6 left-6 h-0.5 bg-[var(--accent)]"
+                />
+              ) : null}
               <IconUser className="h-5 w-5" />
               <span>Masuk</span>
             </Link>
@@ -258,22 +263,22 @@ export function AppShell({
             }
           }}
         >
-          <div className="w-full max-w-sm rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 shadow-lg">
+          <div className="w-full max-w-sm rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-lg">
             <h2
               id="account-dialog-title"
-              className="text-base font-semibold text-[var(--ink-primary)]"
+              className="font-editorial text-lg font-semibold text-[var(--ink-primary)]"
             >
               Akun DapurSimpan
             </h2>
             <p className="mt-1 break-all text-sm text-[var(--ink-secondary)]">
               {userEmail}
             </p>
-            <div className="mt-5 flex flex-col gap-2.5">
+            <div className="mt-6 flex flex-col gap-2.5">
               <button
                 type="button"
                 onClick={handleSignOut}
                 disabled={signingOut}
-                className="ds-transition inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[var(--danger-border)] bg-[var(--danger-bg)] px-4 text-sm font-semibold text-[var(--danger)] hover:opacity-90 disabled:opacity-60"
+                className="ds-transition inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-[var(--danger-border)] bg-[var(--danger-bg)] px-4 text-sm font-semibold text-[var(--danger)] hover:opacity-90 disabled:opacity-60"
               >
                 {signingOut ? "Sedang keluar..." : "Keluar dari akun"}
               </button>
@@ -284,7 +289,7 @@ export function AppShell({
                   setAccountOpen(false);
                   accountTriggerRef.current?.focus();
                 }}
-                className="ds-transition inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                className="ds-transition inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
               >
                 Tutup
               </button>

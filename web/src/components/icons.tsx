@@ -13,7 +13,7 @@ export function MonogramMark({
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5 select-none ${
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#FFFDF9] p-0.5 select-none dark:bg-[#EFE8DB] ${
         inverted
           ? "shadow-xs ring-1 ring-black/10"
           : "border border-[var(--border-hairline)]"

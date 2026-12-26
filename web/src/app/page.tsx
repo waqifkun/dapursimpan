@@ -16,97 +16,124 @@ async function HomeContent() {
   }
 
   return (
-    <AppShell
-      userEmail={null}
-      headerBandContent={
-        <div className="max-w-2xl py-4 sm:py-6">
-          <h1 className="text-[clamp(1.75rem,4vw,2.5rem)] leading-[1.15] font-bold tracking-tight text-[var(--header-band-ink)]">
-            Simpan resep dari postingan masakan sebelum tenggelam di archive.
-          </h1>
-          <p className="mt-3 max-w-xl text-sm leading-7 text-[var(--header-band-muted)] sm:text-base">
-            Tarik otomatis dari tautan TikTok, Instagram, dan YouTube, rapikan
-            caption atau foto tanpa takaran, deteksi resep duplikat, dan masak
-            dengan mode layar penuh.
-          </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/login"
-              className="ds-transition inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-[#144928] hover:bg-[#E6F4EA]"
-            >
-              Masuk ke Koleksi
-            </Link>
-            <Link
-              href="/login?mode=register"
-              className="ds-transition inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 bg-white/10 px-6 text-sm font-semibold text-[var(--header-band-ink)] hover:bg-white/20"
-            >
-              Buat Akun Baru
-            </Link>
+    <AppShell userEmail={null}>
+      <div className="flex flex-col gap-12 pt-2 sm:gap-16 sm:pt-6">
+        <section className="grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div className="flex flex-col items-start">
+            <h1 className="font-editorial text-[clamp(2.1rem,5vw,3.35rem)] leading-[1.08] font-semibold tracking-tight text-[var(--ink-primary)]">
+              Simpan resep masakan sebelum tenggelam di archive.
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-7 text-[var(--ink-secondary)]">
+              Bagikan tautan TikTok, Instagram, atau YouTube, atau unggah foto
+              hidangan tanpa takaran. DapurSimpan merapikannya jadi daftar bahan
+              siap masak, menyorot resep mirip di koleksimu, dan menemani di
+              dapur dengan Mode Masak.
+            </p>
+            <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <Link
+                href="/login"
+                className="ds-transition inline-flex min-h-12 items-center justify-center rounded-lg bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+              >
+                Masuk ke Koleksi
+              </Link>
+              <Link
+                href="/login?mode=register"
+                className="ds-transition inline-flex min-h-12 items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-6 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+              >
+                Buat Akun Baru
+              </Link>
+            </div>
           </div>
-        </div>
-      }
-    >
-      <section
-        aria-labelledby="workflow-heading"
-        className="mx-auto max-w-2xl rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6"
-      >
-        <h2
-          id="workflow-heading"
-          className="border-b border-[var(--border-hairline)] pb-3 text-base font-bold text-[var(--ink-primary)]"
-        >
-          Alur kerja di DapurSimpan
-        </h2>
 
-        <ol className="mt-5 flex flex-col">
-          {[
-            {
-              tag: "Tarik URL",
-              title: "Bagikan tautan TikTok, Instagram, atau YouTube",
-              body: "Worker yt-dlp menarik caption, subtitle, suara voiceover, atau frame video secara otomatis; tersedia form tempel caption jika postingan bersifat privat.",
-            },
-            {
-              tag: "Racik AI",
-              title: "Susun bahan terstruktur dan takaran estimasi",
-              body: "Gemini mengubah caption panjang atau foto hidangan tanpa takaran menjadi daftar bahan, satuan baku, durasi timer, dan label Estimasi AI bila diperkirakan.",
-            },
-            {
-              tag: "Cek Mirip",
-              title: "Sorot duplikat sebelum koleksi menumpuk",
-              body: "Tautan yang sama persis atau resep dengan bahan serupa lewat pgvector langsung ditampilkan beserta ringkasan bedanya untuk dibuka atau digabung jadi varian.",
-            },
-            {
-              tag: "Masak",
-              title: "Cari bahan kulkas, skala porsi, dan Mode Masak",
-              body: "Saring koleksi dari bahan yang tersedia di rumah, ubah porsi otomatis, lalu jalankan langkah layar penuh dengan timer hitung mundur.",
-            },
-          ].map((item, idx, arr) => (
-            <li key={item.tag} className="relative flex gap-4 pb-6 last:pb-0">
-              <div className="flex w-16 shrink-0 flex-col items-end pt-0.5 text-xs font-semibold text-[var(--ink-secondary)]">
-                {item.tag}
-              </div>
-              <div className="relative flex flex-col items-center">
-                <span
-                  aria-hidden="true"
-                  className="mt-1 h-3.5 w-3.5 shrink-0 rounded-full bg-[var(--accent)]"
-                />
-                {idx < arr.length - 1 ? (
-                  <span
-                    aria-hidden="true"
-                    className="mt-1 w-0 flex-1 border-l-2 border-dashed border-[var(--border-control)]"
-                  />
-                ) : null}
-              </div>
-              <div className="min-w-0 flex-1 pb-1">
-                <p className="text-sm font-bold text-[var(--ink-primary)] sm:text-base">
+          <aside
+            aria-label="Contoh tampilan kartu resep"
+            className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6"
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3 text-xs">
+              <span className="font-medium text-[var(--ink-secondary)]">
+                Contoh kartu resep
+              </span>
+              <span className="rounded-md bg-[var(--ai-bg)] px-2 py-0.5 font-semibold text-[var(--ai-ink)]">
+                Estimasi AI
+              </span>
+            </div>
+
+            <div className="pt-4">
+              <p className="font-editorial text-2xl leading-snug font-semibold text-[var(--ink-primary)]">
+                Ayam Bakar Madu Ketumbar
+              </p>
+              <p className="tabular-nums mt-1.5 text-xs font-medium text-[var(--ink-secondary)]">
+                35 menit · 2 porsi · 6 bahan inti
+              </p>
+
+              <ul className="mt-5 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)] text-sm">
+                {[
+                  ["500 gram", "paha ayam fillet"],
+                  ["2 sdm", "madu murni"],
+                  ["1 sdt", "ketumbar sangrai"],
+                  ["3 siung", "bawang putih, haluskan"],
+                ].map(([qty, name]) => (
+                  <li
+                    key={name}
+                    className="flex items-baseline justify-between gap-3 py-2.5"
+                  >
+                    <span className="text-[var(--ink-primary)]">{name}</span>
+                    <span className="tabular-nums shrink-0 font-semibold text-[var(--ink-secondary)]">
+                      {qty}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-4 text-xs leading-5 text-[var(--ink-secondary)]">
+                Takaran otomatis berubah saat jumlah porsi disesuaikan, lengkap
+                dengan timer di tiap langkah masak.
+              </p>
+            </div>
+          </aside>
+        </section>
+
+        <section
+          aria-labelledby="capabilities-heading"
+          className="border-t border-[var(--border-hairline)] pt-8 sm:pt-10"
+        >
+          <h2 id="capabilities-heading" className="sr-only">
+            Cara kerja DapurSimpan
+          </h2>
+
+          <ol className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
+            {[
+              {
+                num: "01",
+                title: "Tarik dari tautan atau foto",
+                body: "Bagikan langsung dari TikTok, Instagram, atau YouTube lewat menu Share Android, atau tempel caption dan foto makanan tanpa resep.",
+              },
+              {
+                num: "02",
+                title: "Sorot duplikat sebelum menumpuk",
+                body: "Tautan yang sama persis atau resep dengan bahan serupa langsung ditandai beserta ringkasan bedanya, bisa dibuka atau digabung jadi varian.",
+              },
+              {
+                num: "03",
+                title: "Cari bahan kulkas lalu masak",
+                body: "Ketik bahan yang tersedia di rumah untuk menyaring koleksi, atur jumlah porsi, lalu jalankan Mode Masak layar penuh bertimer.",
+              },
+            ].map((item) => (
+              <li key={item.num} className="flex flex-col gap-2">
+                <span className="font-editorial text-2xl font-medium italic text-[var(--spice)]">
+                  {item.num}
+                </span>
+                <h3 className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
                   {item.title}
-                </p>
-                <p className="mt-1 text-sm leading-6 text-[var(--ink-secondary)]">
+                </h3>
+                <p className="text-sm leading-6 text-[var(--ink-secondary)]">
                   {item.body}
                 </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
     </AppShell>
   );
 }

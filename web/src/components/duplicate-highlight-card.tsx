@@ -69,20 +69,20 @@ export function DuplicateHighlightCard({
     <section
       aria-labelledby="duplicate-alert-heading"
       role="region"
-      className="flex flex-col gap-4 rounded-2xl border-2 border-[var(--accent)] bg-[var(--bg-surface)] p-5 sm:p-6"
+      className="flex flex-col gap-4 rounded-xl border border-[var(--border-hairline)] border-l-4 border-l-[var(--spice)] bg-[var(--bg-surface)] p-5 sm:p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3.5">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
         <div className="flex flex-col gap-0.5">
           <h2
             id="duplicate-alert-heading"
-            className="text-base font-bold text-[var(--ink-primary)]"
+            className="font-editorial text-xl font-semibold text-[var(--ink-primary)]"
           >
             Resep mirip sudah ada di koleksimu
           </h2>
-          <p className="text-xs text-[var(--ink-secondary)]">
+          <p className="text-xs leading-5 text-[var(--ink-secondary)]">
             {match.matchType === "exact_url"
               ? "Tautan postingan yang sama persis pernah disimpan sebelumnya."
-              : "Sistem menemukan kemiripan judul dan bahan utama di koleksimu."}
+              : "Sistem menemukan kemiripan judul dan bahan utama di buku resepmu."}
           </p>
         </div>
 
@@ -93,7 +93,7 @@ export function DuplicateHighlightCard({
         </span>
       </div>
 
-      <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
+      <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="inline-flex items-center rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 font-semibold text-[var(--ink-secondary)]">
             {formatSourceTypeLabel(match.source_type)}
@@ -104,7 +104,7 @@ export function DuplicateHighlightCard({
           </span>
         </div>
 
-        <p className="mt-2 text-lg font-bold text-[var(--ink-primary)]">
+        <p className="font-editorial mt-2 text-xl font-semibold text-[var(--ink-primary)]">
           <Link
             href={`/recipe/${match.id}`}
             className="hover:text-[var(--accent-text)] hover:underline"
@@ -149,7 +149,7 @@ export function DuplicateHighlightCard({
               rows={3}
               value={variantNote}
               onChange={(event) => setVariantNote(event.target.value)}
-              className="w-full rounded-md border border-[var(--border-control)] bg-[var(--bg-surface)] p-3 text-sm leading-6 text-[var(--ink-primary)]"
+              className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] p-3 text-sm leading-6 text-[var(--ink-primary)]"
             />
             {hasSourceUrl ? (
               <p className="text-xs text-[var(--ink-secondary)]">
@@ -161,7 +161,7 @@ export function DuplicateHighlightCard({
           {mergeError ? (
             <div
               role="alert"
-              className="rounded-md border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3 py-2 text-sm text-[var(--danger)]"
+              className="rounded-lg border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3 py-2 text-sm text-[var(--danger)]"
             >
               {mergeError}
             </div>
@@ -172,7 +172,7 @@ export function DuplicateHighlightCard({
               type="button"
               disabled={merging || !variantNote.trim()}
               onClick={() => onMergeVariant(variantNote.trim())}
-              className="ds-transition inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60"
+              className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60"
             >
               {merging ? "Menggabungkan..." : "Simpan ke Resep Lama"}
             </button>
@@ -180,7 +180,7 @@ export function DuplicateHighlightCard({
               type="button"
               disabled={merging}
               onClick={() => setMergeEditorOpen(false)}
-              className="ds-transition inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+              className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
             >
               Batal
             </button>
@@ -190,7 +190,7 @@ export function DuplicateHighlightCard({
         <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
           <Link
             href={`/recipe/${match.id}`}
-            className="ds-transition inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+            className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
           >
             Buka Resep Lama
           </Link>
@@ -198,7 +198,7 @@ export function DuplicateHighlightCard({
           <button
             type="button"
             onClick={() => setMergeEditorOpen(true)}
-            className="ds-transition inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+            className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
           >
             Gabung Jadi Varian
           </button>
@@ -206,7 +206,7 @@ export function DuplicateHighlightCard({
           <button
             type="button"
             onClick={onKeepSeparate}
-            className="ds-transition inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-secondary)] hover:border-[var(--border-control)] hover:text-[var(--ink-primary)]"
+            className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]"
           >
             Tetap Simpan Terpisah
           </button>

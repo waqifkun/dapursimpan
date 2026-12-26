@@ -36,21 +36,8 @@ async function LoginContent({
   }
 
   return (
-    <AppShell
-      userEmail={null}
-      headerBandContent={
-        <div className="mx-auto max-w-md py-2">
-          <h1 className="text-[clamp(1.5rem,3.5vw,2rem)] font-bold tracking-tight text-[var(--header-band-ink)]">
-            {initialMode === "register" ? "Daftar DapurSimpan" : "Masuk ke DapurSimpan"}
-          </h1>
-          <p className="mt-1 text-sm leading-6 text-[var(--header-band-muted)]">
-            Koleksi resep, daftar bahan kulkas, dan catatan masak tersimpan aman
-            di akun pribadimu.
-          </p>
-        </div>
-      }
-    >
-      <div className="pt-2">
+    <AppShell userEmail={null}>
+      <div className="mx-auto max-w-md py-2 sm:py-8">
         <AuthForm initialMode={initialMode} nextPath={nextPath} />
       </div>
     </AppShell>
