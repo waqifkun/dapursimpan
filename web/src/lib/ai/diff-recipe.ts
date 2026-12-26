@@ -2,8 +2,8 @@ import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { generateText } from "ai";
 
 const DIFF_FALLBACK_MODELS = [
+  "gemini-3.5-flash-lite",
   "gemini-3.1-flash-lite",
-  "gemini-flash-lite-latest",
   "gemini-3-flash-preview",
 ];
 
@@ -71,11 +71,23 @@ ${incoming.steps && incoming.steps.length > 0 ? `Ringkasan langkah: ${incoming.s
 
   for (const modelId of DIFF_FALLBACK_MODELS) {
     try {
+      const useLowThinking = !modelId.includes("flash-lite");
       const { text } = await generateText({
         model: google(modelId),
         prompt,
         maxRetries: 0,
         abortSignal: AbortSignal.timeout(10_000),
+        ...(useLowThinking
+          ? {
+              providerOptions: {
+                google: {
+                  thinkingConfig: {
+                    thinkingLevel: "low" as const,
+                  },
+                },
+              },
+            }
+          : {}),
       });
 
       const cleaned = text

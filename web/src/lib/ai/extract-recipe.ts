@@ -29,14 +29,33 @@ const AiRawRecipeSchema = z.object({
   tags: z.array(z.string()).default([]),
 });
 
-const DEFAULT_FALLBACK_MODELS = [
-  "gemini-3.1-flash-lite",
-  "gemini-flash-lite-latest",
-  "gemini-3-flash-preview",
+const TEXT_MODEL_CHAIN = [
   "gemini-3.5-flash-lite",
-];
+  "gemini-3-flash-preview",
+  "gemini-3.1-flash-lite",
+] as const;
 
-const PER_MODEL_TIMEOUT_MS = 22_000;
+const MULTIMODAL_MODEL_CHAIN = [
+  "gemini-3-flash-preview",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+] as const;
+
+const FLASH_REASONING_TIMEOUT_MS = 14_000;
+const FLASH_LITE_TIMEOUT_MS = 16_000;
+const SHORT_TEXT_RECONSTRUCTION_THRESHOLD = 80;
+
+function supportsThinkingLevel(modelId: string): boolean {
+  const lower = modelId.toLowerCase();
+  return !lower.includes("flash-lite") && /^gemini-(3(\.\d+)?|4)/.test(lower);
+}
+
+function getTimeoutForModel(modelId: string): number {
+  return supportsThinkingLevel(modelId)
+    ? FLASH_REASONING_TIMEOUT_MS
+    : FLASH_LITE_TIMEOUT_MS;
+}
 
 const EXTRACTION_INSTRUCTIONS = `Kamu adalah asisten dapur Indonesia yang mengubah catatan, caption media sosial, transkrip suara, audio video masak, atau foto/screenshot masakan menjadi resep terstruktur yang rapi dan siap dimasak.
 
@@ -107,6 +126,8 @@ function isRetryableModelFailure(error: unknown): boolean {
     return (
       error.name === "TimeoutError" ||
       error.name === "AbortError" ||
+      error.name === "AI_NoObjectGeneratedError" ||
+      msg.includes("no object generated") ||
       msg.includes("high demand") ||
       msg.includes("unavailable") ||
       msg.includes("overloaded") ||
@@ -175,19 +196,29 @@ export async function extractRecipeWithGemini(
   }
 
   const google = createGoogleGenerativeAI({ apiKey });
-  const configuredModel = process.env.GEMINI_MODEL?.trim();
-  const modelChain = Array.from(
-    new Set(
-      configuredModel
-        ? [configuredModel, ...DEFAULT_FALLBACK_MODELS]
-        : DEFAULT_FALLBACK_MODELS,
-    ),
-  );
-
   const attachedImages: MediaBuffer[] = [
     ...(input.image ? [input.image] : []),
     ...(input.images ?? []),
   ];
+
+  const combinedTextLength =
+    (input.caption?.trim().length ?? 0) +
+    (input.subtitlesText?.trim().length ?? 0);
+  const isHeavyExtraction =
+    Boolean(input.audio) ||
+    attachedImages.length > 0 ||
+    combinedTextLength < SHORT_TEXT_RECONSTRUCTION_THRESHOLD;
+
+  const baseChain = isHeavyExtraction
+    ? MULTIMODAL_MODEL_CHAIN
+    : TEXT_MODEL_CHAIN;
+  const configuredModel = isHeavyExtraction
+    ? (process.env.GEMINI_MULTIMODAL_MODEL?.trim() ||
+        process.env.GEMINI_MODEL?.trim())
+    : process.env.GEMINI_MODEL?.trim();
+  const modelChain = Array.from(
+    new Set(configuredModel ? [configuredModel, ...baseChain] : baseChain),
+  );
 
   const contentParts: Array<
     | { type: "text"; text: string }
@@ -266,7 +297,18 @@ export async function extractRecipeWithGemini(
         instructions: EXTRACTION_INSTRUCTIONS,
         messages,
         maxRetries: 0,
-        abortSignal: AbortSignal.timeout(PER_MODEL_TIMEOUT_MS),
+        abortSignal: AbortSignal.timeout(getTimeoutForModel(modelId)),
+        ...(supportsThinkingLevel(modelId)
+          ? {
+              providerOptions: {
+                google: {
+                  thinkingConfig: {
+                    thinkingLevel: "low" as const,
+                  },
+                },
+              },
+            }
+          : {}),
         output: Output.object({
           schema: AiRawRecipeSchema,
         }),
