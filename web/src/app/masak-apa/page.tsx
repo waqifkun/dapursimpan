@@ -26,16 +26,16 @@ async function CookIdeasPageContent() {
               alat masak dan seleramu.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href={`/login?next=${encodeURIComponent("/masak-apa")}`}
-              className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+              className="ds-transition inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] sm:w-auto"
             >
               Masuk dan Mulai
             </Link>
             <Link
               href={`/login?mode=register&next=${encodeURIComponent("/masak-apa")}`}
-              className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+              className="ds-transition inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] sm:w-auto"
             >
               Buat Akun Baru
             </Link>

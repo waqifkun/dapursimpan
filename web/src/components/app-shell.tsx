@@ -130,7 +130,7 @@ export function AppShell({ userEmail, children }: AppShellProps) {
               aria-label={
                 theme === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap"
               }
-              className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-lg border border-transparent px-3 text-sm font-medium text-[var(--ink-secondary)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
+              className="ds-transition inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-transparent px-3 text-sm font-medium text-[var(--ink-secondary)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]"
             >
               {theme === "dark" ? (
                 <>

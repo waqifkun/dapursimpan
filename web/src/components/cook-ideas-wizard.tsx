@@ -43,11 +43,16 @@ import type { ExtractedRecipe } from "@/types/database";
 
 type WizardStep = 1 | 2 | 3 | 4;
 
-const STEP_LABELS: ReadonlyArray<{ step: WizardStep; label: string }> = [
-  { step: 1, label: "01 Selera" },
-  { step: 2, label: "02 Alat" },
-  { step: 3, label: "03 Bahan" },
-  { step: 4, label: "04 Ide Menu" },
+const STEP_LABELS: ReadonlyArray<{
+  step: WizardStep;
+  num: string;
+  shortLabel: string;
+  fullLabel: string;
+}> = [
+  { step: 1, num: "01", shortLabel: "Selera", fullLabel: "Selera" },
+  { step: 2, num: "02", shortLabel: "Alat", fullLabel: "Alat" },
+  { step: 3, num: "03", shortLabel: "Bahan", fullLabel: "Bahan" },
+  { step: 4, num: "04", shortLabel: "Ide", fullLabel: "Ide Menu" },
 ];
 
 function toggleArrayItem<T extends string>(list: T[], item: T): T[] {
@@ -390,7 +395,7 @@ export function CookIdeasWizard() {
     <div className="flex flex-col gap-6">
       <nav
         aria-label="Langkah pencarian ide masak"
-        className="flex items-center gap-1 overflow-x-auto border-b border-[var(--border-hairline)] sm:gap-6"
+        className="grid grid-cols-4 border-b border-[var(--border-hairline)] sm:flex sm:items-center sm:gap-6"
       >
         {STEP_LABELS.map((item) => {
           const isCurrent = step === item.step;
@@ -403,7 +408,7 @@ export function CookIdeasWizard() {
               disabled={!isClickable}
               aria-current={isCurrent ? "step" : undefined}
               onClick={() => goToStep(item.step)}
-              className={`ds-transition -mb-px inline-flex min-h-11 shrink-0 items-center border-b-2 px-2.5 text-sm whitespace-nowrap sm:px-1 ${
+              className={`ds-transition -mb-px flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 border-b-2 px-1 py-2 text-center whitespace-nowrap sm:min-h-11 sm:flex-row sm:gap-1.5 sm:px-1 sm:py-0 ${
                 isCurrent
                   ? "border-[var(--accent)] font-semibold text-[var(--ink-primary)]"
                   : isClickable
@@ -411,7 +416,11 @@ export function CookIdeasWizard() {
                     : "border-transparent font-medium text-[var(--ink-secondary)] opacity-50"
               }`}
             >
-              {item.label}
+              <span className="font-editorial tabular-nums text-xs italic sm:font-sans sm:text-sm sm:not-italic">
+                {item.num}
+              </span>
+              <span className="text-xs sm:hidden">{item.shortLabel}</span>
+              <span className="hidden text-sm sm:inline">{item.fullLabel}</span>
             </button>
           );
         })}
@@ -419,7 +428,7 @@ export function CookIdeasWizard() {
 
       {/* STEP 1: Selera, Tekstur, Gaya Masakan */}
       {step === 1 ? (
-        <section className="flex flex-col gap-7 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-7">
+        <section className="flex flex-col gap-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:gap-7 sm:p-7">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
             <div className="max-w-xl">
               <h2 className="font-editorial text-2xl font-semibold tracking-tight text-[var(--ink-primary)]">
@@ -434,7 +443,7 @@ export function CookIdeasWizard() {
             <button
               type="button"
               onClick={handleSurpriseStep1}
-              className="ds-transition inline-flex min-h-11 shrink-0 items-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] px-4 text-sm font-semibold text-[var(--spice)] hover:bg-[var(--bg-subtle)]"
+              className="ds-transition inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] px-4 text-sm font-semibold text-[var(--spice)] hover:bg-[var(--bg-subtle)] sm:w-auto"
             >
               Bebas / Kejutan
             </button>
@@ -457,7 +466,7 @@ export function CookIdeasWizard() {
                         setSurpriseMode(false);
                         setCookingStyles((prev) => toggleArrayItem(prev, opt.id));
                       }}
-                      className={`ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-4 text-sm ${
+                      className={`ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3.5 text-sm sm:px-4 ${
                         selected
                           ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent-soft-ink)]"
                           : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] font-medium text-[var(--ink-primary)] hover:border-[var(--border-control)] hover:bg-[var(--bg-subtle)]"
@@ -489,7 +498,7 @@ export function CookIdeasWizard() {
                           toggleArrayItem(prev, opt.id),
                         );
                       }}
-                      className={`ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-4 text-sm ${
+                      className={`ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3.5 text-sm sm:px-4 ${
                         selected
                           ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent-soft-ink)]"
                           : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] font-medium text-[var(--ink-primary)] hover:border-[var(--border-control)] hover:bg-[var(--bg-subtle)]"
@@ -524,7 +533,7 @@ export function CookIdeasWizard() {
                           toggleArrayItem(prev, opt.id),
                         );
                       }}
-                      className={`ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-4 text-sm ${
+                      className={`ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3.5 text-sm sm:px-4 ${
                         selected
                           ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent-soft-ink)]"
                           : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] font-medium text-[var(--ink-primary)] hover:border-[var(--border-control)] hover:bg-[var(--bg-subtle)]"
@@ -539,11 +548,11 @@ export function CookIdeasWizard() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-5">
+          <div className="flex flex-col-reverse gap-2.5 border-t border-[var(--border-hairline)] pt-5 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="button"
               onClick={handleSurpriseStep1}
-              className="ds-transition inline-flex min-h-11 items-center px-2 text-sm font-medium text-[var(--ink-secondary)] underline hover:text-[var(--ink-primary)]"
+              className="ds-transition inline-flex min-h-11 w-full items-center justify-center px-2 text-sm font-medium text-[var(--ink-secondary)] underline hover:text-[var(--ink-primary)] sm:w-auto"
             >
               Lewati (Bebas)
             </button>
@@ -551,7 +560,7 @@ export function CookIdeasWizard() {
             <button
               type="button"
               onClick={() => goToStep(2)}
-              className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+              className="ds-transition inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] sm:w-auto"
             >
               Lanjut ke Alat Masak
             </button>
@@ -561,7 +570,7 @@ export function CookIdeasWizard() {
 
       {/* STEP 2: Alat Masak */}
       {step === 2 ? (
-        <section className="flex flex-col gap-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-7">
+        <section className="flex flex-col gap-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-7">
           {!equipmentLoaded ? (
             <p className="py-6 text-sm text-[var(--ink-secondary)]">
               Memuat daftar alat masak tersimpan...
@@ -600,14 +609,14 @@ export function CookIdeasWizard() {
                 <button
                   type="button"
                   onClick={handleConfirmSameEquipment}
-                  className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+                  className="ds-transition inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] sm:w-auto"
                 >
                   Ya, Masih Sama · Lanjut
                 </button>
                 <button
                   type="button"
                   onClick={handleOpenEquipmentEditor}
-                  className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                  className="ds-transition inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] sm:w-auto"
                 >
                   Ubah Pilihan Alat
                 </button>
@@ -643,7 +652,7 @@ export function CookIdeasWizard() {
                       onClick={() =>
                         setSelectedEquipment([...preset.equipment])
                       }
-                      className="ds-transition inline-flex min-h-9 items-center rounded-full border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                      className="ds-transition inline-flex min-h-11 items-center rounded-full border border-[var(--border-control)] bg-[var(--bg-canvas)] px-4 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
                     >
                       {preset.label}
                     </button>
@@ -652,7 +661,7 @@ export function CookIdeasWizard() {
                     <button
                       type="button"
                       onClick={() => setSelectedEquipment([])}
-                      className="ds-transition inline-flex min-h-9 items-center px-2 text-xs font-medium text-[var(--spice)] underline hover:opacity-80"
+                      className="ds-transition inline-flex min-h-11 items-center px-3 text-xs font-medium text-[var(--spice)] underline hover:opacity-80"
                     >
                       Reset
                     </button>
@@ -660,7 +669,7 @@ export function CookIdeasWizard() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
                 {EQUIPMENT_OPTIONS.map((opt) => {
                   const selected = selectedEquipment.includes(opt.id);
                   return (
@@ -673,7 +682,7 @@ export function CookIdeasWizard() {
                           toggleArrayItem(prev, opt.id),
                         )
                       }
-                      className={`ds-transition flex min-h-14 items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-left text-sm ${
+                      className={`ds-transition flex min-h-14 min-w-0 items-center justify-between gap-2 rounded-lg border px-3 py-2.5 text-left text-[13px] leading-snug sm:px-3.5 sm:text-sm ${
                         selected
                           ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent-soft-ink)]"
                           : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] font-medium text-[var(--ink-primary)] hover:border-[var(--border-control)] hover:bg-[var(--bg-subtle)]"
@@ -710,11 +719,11 @@ export function CookIdeasWizard() {
                 </label>
               ) : null}
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-5">
+              <div className="flex flex-col-reverse gap-2.5 border-t border-[var(--border-hairline)] pt-5 sm:flex-row sm:items-center sm:justify-between">
                 <button
                   type="button"
                   onClick={() => goToStep(1)}
-                  className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                  className="ds-transition inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] sm:w-auto"
                 >
                   <IconArrowLeft className="h-4 w-4" />
                   <span>Kembali</span>
@@ -723,7 +732,7 @@ export function CookIdeasWizard() {
                 <button
                   type="button"
                   onClick={handleContinueFromEquipment}
-                  className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+                  className="ds-transition inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] sm:w-auto"
                 >
                   Lanjut ke Bahan
                 </button>
@@ -735,7 +744,7 @@ export function CookIdeasWizard() {
 
       {/* STEP 3: Bahan & Pengaturan Tambahan */}
       {step === 3 ? (
-        <section className="flex flex-col gap-7 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-7">
+        <section className="flex flex-col gap-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:gap-7 sm:p-7">
           <div className="border-b border-[var(--border-hairline)] pb-4">
             <h2 className="font-editorial text-2xl font-semibold tracking-tight text-[var(--ink-primary)]">
               Bahan apa saja yang ada sekarang?
@@ -761,7 +770,7 @@ export function CookIdeasWizard() {
                 onChange={(event) => setIngredientInput(event.target.value)}
                 onKeyDown={handleIngredientKeyDown}
                 placeholder="Ketik bahan lalu tekan Enter (ayam, tahu...)"
-                className="min-h-11 flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]"
+                className="min-h-11 w-full min-w-0 flex-1 rounded-lg border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]"
               />
               <button
                 type="button"
@@ -776,22 +785,18 @@ export function CookIdeasWizard() {
             {ingredients.length > 0 ? (
               <div className="flex flex-wrap gap-2 pt-1">
                 {ingredients.map((item) => (
-                  <span
+                  <button
                     key={item}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--accent)] bg-[var(--accent-soft)] py-1 pr-2 pl-3 text-xs font-semibold text-[var(--accent-soft-ink)]"
+                    type="button"
+                    aria-label={`Hapus ${item}`}
+                    onClick={() =>
+                      setIngredients((prev) => prev.filter((x) => x !== item))
+                    }
+                    className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--accent)] bg-[var(--accent-soft)] px-3.5 text-xs font-semibold text-[var(--accent-soft-ink)] hover:opacity-90"
                   >
                     <span>{item}</span>
-                    <button
-                      type="button"
-                      aria-label={`Hapus ${item}`}
-                      onClick={() =>
-                        setIngredients((prev) => prev.filter((x) => x !== item))
-                      }
-                      className="inline-flex h-6 w-6 items-center justify-center rounded-full hover:bg-black/10"
-                    >
-                      <IconClose className="h-3.5 w-3.5" />
-                    </button>
-                  </span>
+                    <IconClose className="h-3.5 w-3.5 shrink-0" />
+                  </button>
                 ))}
               </div>
             ) : (
@@ -819,7 +824,7 @@ export function CookIdeasWizard() {
                         type="button"
                         aria-pressed={selected}
                         onClick={() => toggleQuickIngredient(label)}
-                        className={`ds-transition inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-sm ${
+                        className={`ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-sm ${
                           selected
                             ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent-soft-ink)]"
                             : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] font-medium text-[var(--ink-primary)] hover:border-[var(--border-control)] hover:bg-[var(--bg-subtle)]"
@@ -962,7 +967,7 @@ export function CookIdeasWizard() {
                       type="button"
                       aria-pressed={servings === preset}
                       onClick={() => setServings(preset)}
-                      className={`ds-transition inline-flex min-h-9 items-center rounded-full border px-3 text-xs font-semibold ${
+                      className={`ds-transition inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-3 text-xs font-semibold ${
                         servings === preset
                           ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)]"
                           : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-control)]"
@@ -990,7 +995,7 @@ export function CookIdeasWizard() {
                       onClick={() =>
                         setDietaryTags((prev) => toggleArrayItem(prev, opt.id))
                       }
-                      className={`ds-transition inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3 text-xs font-medium ${
+                      className={`ds-transition inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium ${
                         active
                           ? "border-[var(--spice)] bg-[var(--ai-bg)] font-semibold text-[var(--ai-ink)]"
                           : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-control)]"
@@ -1012,7 +1017,7 @@ export function CookIdeasWizard() {
                 value={avoidText}
                 onChange={(event) => setAvoidText(event.target.value)}
                 placeholder="Alergi atau bahan dihindari (misal: tanpa santan, tanpa susu)"
-                className="min-h-11 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]"
+                className="min-h-11 w-full rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)] sm:text-sm"
               />
             </div>
           </section>
@@ -1036,11 +1041,11 @@ export function CookIdeasWizard() {
             {servings} porsi
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-5">
+          <div className="flex flex-col-reverse gap-2.5 border-t border-[var(--border-hairline)] pt-5 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="button"
               onClick={() => goToStep(2)}
-              className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+              className="ds-transition inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] sm:w-auto"
             >
               <IconArrowLeft className="h-4 w-4" />
               <span>Kembali</span>
@@ -1049,7 +1054,7 @@ export function CookIdeasWizard() {
             <button
               type="button"
               onClick={handleSearchIdeas}
-              className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+              className="ds-transition inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] sm:w-auto"
             >
               Cari Ide Masakan
             </button>
@@ -1077,12 +1082,12 @@ export function CookIdeasWizard() {
           />
         ) : (
           <div className="flex flex-col gap-8">
-            <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:px-5">
+            <section className="flex flex-col gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold text-[var(--ink-secondary)]">
                   Pencarian aktif
                 </p>
-                <p className="mt-0.5 truncate text-sm font-medium text-[var(--ink-primary)]">
+                <p className="mt-0.5 line-clamp-2 text-sm font-medium text-[var(--ink-primary)] sm:truncate">
                   {moodSummaryParts.length > 0
                     ? moodSummaryParts.join(", ")
                     : "Selera bebas"}
@@ -1096,11 +1101,11 @@ export function CookIdeasWizard() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
                 <button
                   type="button"
                   onClick={() => goToStep(3)}
-                  className="ds-transition inline-flex min-h-11 items-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                  className="ds-transition inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
                 >
                   Ubah Pilihan
                 </button>
@@ -1108,9 +1113,9 @@ export function CookIdeasWizard() {
                   type="button"
                   disabled={loadingIdeas}
                   onClick={handleMoreIdeas}
-                  className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60"
+                  className="ds-transition inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60"
                 >
-                  <IconRefresh className="h-4 w-4" />
+                  <IconRefresh className="h-4 w-4 shrink-0" />
                   <span>Cari 3 Ide Lain</span>
                 </button>
               </div>

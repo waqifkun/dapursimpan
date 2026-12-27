@@ -161,7 +161,7 @@ export function CookIdeaRecipePanel({
         </div>
       ) : null}
 
-      <article className="flex flex-col gap-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-7">
+      <article className="flex flex-col gap-6 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-7">
         <header className="flex flex-col gap-3 border-b border-[var(--border-hairline)] pb-5">
           <p className="text-xs font-semibold tracking-wide text-[var(--spice)] uppercase">
             {idea.cuisine_label} · {idea.style_label} · {idea.difficulty}
@@ -229,11 +229,11 @@ export function CookIdeaRecipePanel({
             </div>
           ) : null}
 
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:flex-wrap">
             <button
               type="button"
               onClick={() => setCookingModeOpen(true)}
-              className="ds-transition inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+              className="ds-transition inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] sm:w-auto"
             >
               <IconPlay className="h-4 w-4" />
               <span>Mulai Masak Sekarang</span>
@@ -242,7 +242,7 @@ export function CookIdeaRecipePanel({
             {savedRecipeId ? (
               <Link
                 href={`/recipe/${savedRecipeId}`}
-                className="ds-transition inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] px-5 text-sm font-semibold text-[var(--accent-soft-ink)] hover:opacity-90"
+                className="ds-transition inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] px-5 text-sm font-semibold text-[var(--accent-soft-ink)] hover:opacity-90 sm:w-auto"
               >
                 <IconCheck className="h-4 w-4" />
                 <span>Tersimpan · Buka di Koleksi</span>
@@ -252,7 +252,7 @@ export function CookIdeaRecipePanel({
                 type="button"
                 disabled={saving}
                 onClick={handleSaveClick}
-                className="ds-transition inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-60"
+                className="ds-transition inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-60 sm:w-auto"
               >
                 <span>{saving ? "Menyimpan..." : "Simpan ke Koleksi"}</span>
               </button>
