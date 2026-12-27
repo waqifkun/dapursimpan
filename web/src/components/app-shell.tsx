@@ -7,6 +7,7 @@ import {
   IconCollection,
   IconMoon,
   IconPlus,
+  IconPot,
   IconSun,
   IconUser,
   MonogramMark,
@@ -56,6 +57,7 @@ export function AppShell({ userEmail, children }: AppShellProps) {
   }
 
   const isCollectionActive = pathname === "/" || pathname.startsWith("/recipe/");
+  const isCookIdeasActive = pathname === "/masak-apa";
   const isSaveActive = pathname === "/save";
   const isLoginActive = pathname === "/login";
 
@@ -95,6 +97,17 @@ export function AppShell({ userEmail, children }: AppShellProps) {
                 }`}
               >
                 Koleksi
+              </Link>
+              <Link
+                href="/masak-apa"
+                aria-current={isCookIdeasActive ? "page" : undefined}
+                className={`ds-transition inline-flex items-center border-b-2 px-1 text-sm whitespace-nowrap ${
+                  isCookIdeasActive
+                    ? "border-[var(--accent)] font-semibold text-[var(--ink-primary)]"
+                    : "border-transparent font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                Masak Apa?
               </Link>
               <Link
                 href="/save"
@@ -176,11 +189,11 @@ export function AppShell({ userEmail, children }: AppShellProps) {
         className="fixed right-0 bottom-0 left-0 z-30 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-[0_-4px_18px_rgba(31,27,22,0.06)] md:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <div className="mx-auto grid h-16 max-w-lg grid-cols-3 px-2">
+        <div className="mx-auto grid h-16 max-w-lg grid-cols-4 px-1">
           <Link
             href="/"
             aria-current={isCollectionActive ? "page" : undefined}
-            className={`ds-transition relative flex min-h-11 flex-col items-center justify-center gap-1 text-xs ${
+            className={`ds-transition relative flex min-h-11 flex-col items-center justify-center gap-1 text-[11px] whitespace-nowrap sm:text-xs ${
               isCollectionActive
                 ? "font-semibold text-[var(--accent-text)]"
                 : "font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -189,7 +202,7 @@ export function AppShell({ userEmail, children }: AppShellProps) {
             {isCollectionActive ? (
               <span
                 aria-hidden="true"
-                className="absolute top-0 right-6 left-6 h-0.5 bg-[var(--accent)]"
+                className="absolute top-0 right-3 left-3 h-0.5 bg-[var(--accent)]"
               />
             ) : null}
             <IconCollection className="h-5 w-5" />
@@ -197,9 +210,28 @@ export function AppShell({ userEmail, children }: AppShellProps) {
           </Link>
 
           <Link
+            href="/masak-apa"
+            aria-current={isCookIdeasActive ? "page" : undefined}
+            className={`ds-transition relative flex min-h-11 flex-col items-center justify-center gap-1 text-[11px] whitespace-nowrap sm:text-xs ${
+              isCookIdeasActive
+                ? "font-semibold text-[var(--accent-text)]"
+                : "font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+            }`}
+          >
+            {isCookIdeasActive ? (
+              <span
+                aria-hidden="true"
+                className="absolute top-0 right-3 left-3 h-0.5 bg-[var(--accent)]"
+              />
+            ) : null}
+            <IconPot className="h-5 w-5" />
+            <span>Masak Apa</span>
+          </Link>
+
+          <Link
             href="/save"
             aria-current={isSaveActive ? "page" : undefined}
-            className={`ds-transition relative flex min-h-11 flex-col items-center justify-center gap-1 text-xs ${
+            className={`ds-transition relative flex min-h-11 flex-col items-center justify-center gap-1 text-[11px] whitespace-nowrap sm:text-xs ${
               isSaveActive
                 ? "font-semibold text-[var(--accent-text)]"
                 : "font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -208,7 +240,7 @@ export function AppShell({ userEmail, children }: AppShellProps) {
             {isSaveActive ? (
               <span
                 aria-hidden="true"
-                className="absolute top-0 right-6 left-6 h-0.5 bg-[var(--accent)]"
+                className="absolute top-0 right-3 left-3 h-0.5 bg-[var(--accent)]"
               />
             ) : null}
             <IconPlus className="h-5 w-5" />
@@ -222,7 +254,7 @@ export function AppShell({ userEmail, children }: AppShellProps) {
               onClick={() => setAccountOpen(true)}
               aria-expanded={accountOpen}
               aria-haspopup="dialog"
-              className="ds-transition flex min-h-11 flex-col items-center justify-center gap-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              className="ds-transition flex min-h-11 flex-col items-center justify-center gap-1 text-[11px] font-medium whitespace-nowrap text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] sm:text-xs"
             >
               <IconUser className="h-5 w-5" />
               <span>Akun</span>
@@ -231,7 +263,7 @@ export function AppShell({ userEmail, children }: AppShellProps) {
             <Link
               href="/login"
               aria-current={isLoginActive ? "page" : undefined}
-              className={`ds-transition relative flex min-h-11 flex-col items-center justify-center gap-1 text-xs ${
+              className={`ds-transition relative flex min-h-11 flex-col items-center justify-center gap-1 text-[11px] whitespace-nowrap sm:text-xs ${
                 isLoginActive
                   ? "font-semibold text-[var(--accent-text)]"
                   : "font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -240,7 +272,7 @@ export function AppShell({ userEmail, children }: AppShellProps) {
               {isLoginActive ? (
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 right-6 left-6 h-0.5 bg-[var(--accent)]"
+                  className="absolute top-0 right-3 left-3 h-0.5 bg-[var(--accent)]"
                 />
               ) : null}
               <IconUser className="h-5 w-5" />

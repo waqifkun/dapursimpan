@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { IconPlus, IconSearch } from "@/components/icons";
+import { IconPlus, IconPot, IconSearch } from "@/components/icons";
 import { PwaInstallBanner } from "@/components/pwa-install-banner";
 import { RecipeCover } from "@/components/recipe-cover";
 import {
@@ -176,13 +176,22 @@ export function RecipeCollection() {
             </p>
           </div>
 
-          <Link
-            href="/save"
-            className="ds-transition hidden min-h-11 shrink-0 items-center gap-2 rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] sm:inline-flex"
-          >
-            <IconPlus className="h-4 w-4" />
-            <span>Simpan Resep</span>
-          </Link>
+          <div className="hidden shrink-0 items-center gap-2.5 sm:flex">
+            <Link
+              href="/masak-apa"
+              className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+            >
+              <IconPot className="h-4 w-4" />
+              <span>Masak Apa?</span>
+            </Link>
+            <Link
+              href="/save"
+              className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+            >
+              <IconPlus className="h-4 w-4" />
+              <span>Simpan Resep</span>
+            </Link>
+          </div>
         </div>
 
         <div className="relative flex items-center">
@@ -299,13 +308,22 @@ export function RecipeCollection() {
               unggah foto masakan untuk dirapikan jadi daftar bahan dan langkah.
             </p>
           </div>
-          <Link
-            href="/save"
-            className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
-          >
-            <IconPlus className="h-4 w-4" />
-            <span>Simpan Resep Pertama</span>
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/save"
+              className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+            >
+              <IconPlus className="h-4 w-4" />
+              <span>Simpan Resep Pertama</span>
+            </Link>
+            <Link
+              href="/masak-apa"
+              className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+            >
+              <IconPot className="h-4 w-4" />
+              <span>Cari Ide dari Isi Kulkas</span>
+            </Link>
+          </div>
         </section>
       ) : filteredRecipes.length === 0 ? (
         <section className="flex flex-col items-start gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
@@ -318,13 +336,22 @@ export function RecipeCollection() {
               melihat koleksi lainnya.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="ds-transition inline-flex min-h-11 items-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
-          >
-            Tampilkan Semua Resep
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="ds-transition inline-flex min-h-11 items-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+            >
+              Tampilkan Semua Resep
+            </button>
+            <Link
+              href="/masak-apa"
+              className="ds-transition inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+            >
+              <IconPot className="h-4 w-4" />
+              <span>Cari Ide dari Isi Kulkas</span>
+            </Link>
+          </div>
         </section>
       ) : (
         <section

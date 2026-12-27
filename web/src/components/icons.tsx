@@ -385,3 +385,62 @@ export function IconEyeOff({ className = "h-4 w-4", ...props }: IconProps) {
     </svg>
   );
 }
+
+export function IconPot({ className = "h-5 w-5", ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path d="M4.5 9h11v5a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V9Z" />
+      <path d="M2.5 9h15" />
+      <path d="M3.5 6.5h13" />
+      <path d="M8.5 6.5V4.5h3v2" />
+    </svg>
+  );
+}
+
+export function IconRefresh({ className = "h-4 w-4", ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path d="M16 10a6 6 0 1 1-1.76-4.24" />
+      <path d="M16 4v4h-4" />
+    </svg>
+  );
+}
+
+export function IconSliders({ className = "h-4 w-4", ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="square"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path d="M3 5.5h5M11.5 5.5H17M8 3.5v4" />
+      <path d="M3 10h9M15.5 10H17M12 8v4" />
+      <path d="M3 14.5h3M9.5 14.5H17M6 12.5v4" />
+    </svg>
+  );
+}
